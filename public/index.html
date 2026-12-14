@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Build a Theme</title>
+	<body style="margin: 0">
+		<script type="module">
+			const widget = new URLSearchParams(location.search).get("widgetName");
+			if (widget === "index" || widget === "studio") {
+				import("./" + widget + "-sandbox.js");
+			} else {
+				document.body.textContent = "Open Build a Theme from RemNote’s command menu.";
+			}
+		</script>
+	</body>
+</html>

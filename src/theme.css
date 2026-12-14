@@ -1,2 +1,97 @@
-/* literally nothing? */
-/* file required for plugin upload */
+/* Replaced at registration. Keep the opposite appearance and PDF palettes independent. */
+:root body.bat-mode {
+	/* palette */
+	scrollbar-color: var(--bat-scroll) transparent;
+	accent-color: var(--bat-accent);
+	caret-color: var(--bat-accent);
+	--highlight-color-red: color-mix(in srgb, var(--bat-red) 36%, transparent);
+	--highlight-color-orange: color-mix(in srgb, var(--bat-orange) 36%, transparent);
+	--highlight-color-yellow: color-mix(in srgb, var(--bat-yellow) 48%, transparent);
+	--highlight-color-green: color-mix(in srgb, var(--bat-green) 36%, transparent);
+	--highlight-color-blue: color-mix(in srgb, var(--bat-blue) 36%, transparent);
+	--highlight-color-purple: color-mix(in srgb, var(--bat-purple) 36%, transparent);
+	--highlight-color-pink: color-mix(in srgb, var(--bat-pink) 36%, transparent);
+}
+:root body.bat-mode,
+:root body.bat-mode .bat-mode,
+:root body.bat-mode .queue-beautiful-chrome-color-mode--bat-mode {
+	--rn-clr-background-primary: var(--bat-page);
+	--rn-clr-background-secondary: var(--bat-sidebar);
+	--rn-clr-background-tertiary: var(--bat-inset);
+	--rn-clr-background--hovered: var(--bat-hover);
+	--rn-clr-background-primary--hovered: var(--bat-hover);
+	--rn-clr-background-state-disabled: var(--bat-inset);
+	--rn-clr-content-state-disabled: var(--bat-disabled);
+	--rn-clr-content-primary: var(--bat-text);
+	--rn-clr-content-secondary: var(--bat-muted);
+	--rn-clr-content-tertiary: var(--bat-hint);
+	--rn-clr-background-inverse-primary: var(--bat-text);
+	--rn-clr-content-inverse-primary: var(--bat-page);
+	--rn-clr-border-opaque: var(--bat-border);
+	--rn-clr-border-selected: var(--bat-accent);
+	--rn-clr-border-accent: var(--bat-accent);
+	--rn-clr-content-accent: var(--bat-accent);
+	--rn-clr-background-accent: var(--bat-accent);
+	--rn-clr-content-on-color: var(--bat-on-accent);
+	--rn-clr-background-light-accent: color-mix(in srgb, var(--bat-accent) 12%, var(--bat-page));
+	--rn-clr-border-light-accent: var(--rn-clr-background-light-accent);
+	--rn-clr-border-accent-light: color-mix(in srgb, var(--bat-accent) 40%, var(--bat-page));
+	--rn-clr-content-positive: var(--bat-green);
+	--rn-clr-content-negative: var(--bat-red);
+	--rn-clr-background-positive: var(--bat-green);
+	--rn-clr-background-negative: var(--bat-red);
+	--rn-clr-background-warning: var(--bat-yellow);
+	--rn-clr-background-elevation-5: var(--bat-panel);
+	--rn-clr-background-elevation-10: var(--bat-panel);
+	--rn-clr-background-elevation-15: var(--bat-panel);
+	--rn-clr-background-elevation-20: var(--bat-panel);
+	--rn-clr-background-elevation-30: var(--bat-panel);
+	--rn-clr-background-elevation-40: var(--bat-panel);
+	--rn-clr-background-elevation-50: var(--bat-panel);
+	--rn-clr-background-elevation-60: var(--bat-panel);
+	--rn-clr-background-elevation-70: var(--bat-panel);
+	--rn-clr-background-elevation-80: var(--bat-panel);
+	--rn-clr-background-elevation-90: var(--bat-panel);
+	--rn-clr-background-elevation-100: var(--bat-panel);
+}
+/* RemNote also uses standalone surface and reference classes. */
+:root body.bat-mode #document-sidebar {
+	background-color: var(--bat-sidebar);
+}
+:root body.bat-mode .rn-rem-reference {
+	color: var(--bat-accent);
+}
+:root body.bat-mode .rn-button--primary:enabled {
+	background-color: var(--bat-accent);
+	color: var(--bat-on-accent);
+}
+:root body.bat-mode ::selection {
+	background-color: color-mix(in srgb, var(--bat-accent) 28%, transparent);
+}
+:root
+	body.bat-mode
+	:is(
+		.rn-queue,
+		.queue-beautiful-preview-box,
+		.queue-beautiful-box,
+		.queue-beautiful-mobile-bottom-controls,
+		.queue-beautiful-embed-container,
+		.queue-beautiful-chrome-color-mode--bat-mode
+	) {
+	--beautiful-queue-box-bg: var(--bat-card);
+	--beautiful-queue-box-edge: var(--bat-border);
+	--beautiful-queue-progress-track: var(--bat-border);
+	--beautiful-queue-progress-fill: var(--bat-accent);
+	--beautiful-queue-choice-bg: var(--bat-panel);
+	--beautiful-queue-choice-selected-bg: var(--rn-clr-background-light-accent);
+	--beautiful-queue-choice-border: var(--bat-border);
+	--beautiful-queue-control-bg: var(--bat-panel);
+	--beautiful-queue-control-bg-hover: var(--bat-hover);
+	--beautiful-queue-chrome-hover-bg: var(--bat-hover);
+	--beautiful-queue-chrome-action-color: var(--bat-text);
+}
+:root
+	body.bat-mode
+	:is(.queue-beautiful-box, .queue-beautiful-preview-box, .queue-beautiful-embed-container) {
+	background-color: var(--bat-card);
+}

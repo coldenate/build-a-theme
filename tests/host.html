@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+	<meta charset="utf-8" />
+	<style>
+		body {
+			margin: 0;
+		}
+		:root body.light,
+		:root body.dark {
+			--rn-clr-background-primary: #dddddd;
+		}
+		#page {
+			background: var(--rn-clr-background-primary);
+			color: var(--rn-clr-content-primary);
+		}
+		.rn-queue {
+			background: var(--beautiful-queue-box-bg);
+		}
+		iframe {
+			display: block;
+			width: min(980px, 100vw);
+			height: 100vh;
+			border: none;
+		}
+		iframe[name="index"] {
+			display: none;
+		}
+	</style>
+	<style id="theme"></style>
+	<body class="light">
+		<script>
+			if (location.search === "?dark") document.body.className = "dark";
+			// Local SDK test double. No messages leave this test origin.
+			const settings =
+				location.search === "?upgrade"
+					? {
+							type: "dark",
+							base: "112233",
+							text: "fff",
+							"accent-color": "f90",
+							name: "Evening",
+						}
+					: {};
+			const storage = {};
+			const commands = [];
+			const calls = [];
+			let failSave = false;
+			const listeners = new Set();
+			const errors = [];
+			function mount(name) {
+				const frame = document.createElement("iframe");
+				frame.name = name;
+				frame.src = "/index.html?widgetName=" + name;
+				document.body.appendChild(frame);
+			}
+			function send(frame, data) {
+				frame.postMessage(
+					{ isIntendedForRemNoteAPIPlugin: true, ...data },
+					location.origin,
+				);
+			}
+			function command(callbackId) {
+				send(frames.index, { callbackId });
+			}
+			function change(id, value) {
+				settings[id] = value;
+				send(frames.index, { eventId: "setting.changed", listenerKey: id });
+			}
+			window.addEventListener("message", ({ source, data, origin }) => {
+				if (origin !== location.origin || !data?.isIntendedForRemNoteAPIMain) return;
+				const { methodName, messageId, args } = data;
+				const method = methodName.split(".").pop();
+				calls.push(methodName);
+				let response;
+				switch (method) {
+					case "askToActivate":
+						send(source, {
+							eventId: "onActivate",
+							args: {
+								inSandbox: true,
+								rootURL: location.origin + "/",
+								widgetInstanceId: source.name,
+								widgetOptions: { dimensions: { height: "auto" } },
+								styleSheetHREFs: [],
+							},
+						});
+						send(source, {
+							eventId: "setDarkMode",
+							args: { darkMode: document.body.classList.contains("dark") },
+						});
+						break;
+					case "registerCommand":
+						commands.push(args.id);
+						break;
+					case "openPopup":
+						mount(args.widgetFileName);
+						break;
+					case "closePopup":
+						document.querySelector("iframe[name=studio]").remove();
+						return;
+					case "registerCSS":
+						document.querySelector("#theme").textContent = args.css;
+						break;
+					case "registerBooleanSetting":
+					case "registerDropdownSetting":
+					case "registerStringSetting":
+						settings[args.id] ??= args.defaultValue;
+						break;
+					case "getSetting":
+						response = settings[args.settingId];
+						break;
+					case "getSynced":
+						response = storage[args.key];
+						break;
+					case "setSynced":
+						if (failSave) {
+							send(source, { messageId, error: "Test storage failure" });
+							return;
+						}
+						storage[args.key] = args.value;
+						send(frames.index, {
+							eventId: "storage.synced.changed",
+							listenerKey: args.key,
+						});
+						break;
+					case "addListener":
+						listeners.add(args.eventId + ":" + args.listenerKey);
+						break;
+					case "toast":
+						errors.push(args.message);
+						break;
+					case "updateWidgetContainerDimension":
+					case "registerWidget":
+					case "activateCompleted":
+					case "removeListener":
+					case "waitForInitialSync":
+						break;
+					default:
+						errors.push(methodName);
+				}
+				send(source, { messageId, response });
+			});
+			mount("index");
+		</script>
+		<div id="page"><div class="rn-queue">Review</div></div>
+	</body>
+</html>

@@ -1,46 +1,33 @@
 {
+	"name": "build-a-theme",
+	"version": "1.0.0",
 	"private": true,
-	"name": "ctp-remnote-plugin",
-	"version": "0.0.0",
 	"license": "MIT",
+	"engines": {
+		"node": ">=24"
+	},
+	"type": "module",
 	"scripts": {
-		"check-types": "tsc",
-		"dev": "cross-env NODE_ENV=development webpack-dev-server --color --progress --no-open",
-		"build": "npx remnote-plugin validate && shx rm -rf dist && cross-env NODE_ENV=production webpack --color --progress && shx cp README.md dist && cd dist && bestzip ../PluginZip.zip ./*"
+		"check-types": "tsc --noEmit",
+		"dev": "node scripts/build.mjs --dev",
+		"build": "npm run check-types && remnote-plugin validate && node scripts/build.mjs",
+		"test": "node --test tests/*.test.ts",
+		"test:browser": "node tests/browser.mjs",
+		"verify": "npm test && npm run build && npm run test:browser",
+		"format": "prettier --write src scripts tests public/index.html public/manifest.json package.json tsconfig.json"
 	},
 	"dependencies": {
-		"@catppuccin/palette": "^0.2.0",
-		"@remnote/plugin-sdk": "^0.0.35",
-		"@types/less": "^3.0.3",
-		"@types/tinycolor2": "^1.4.3",
-		"react": "^17.0.2",
-		"react-dom": "^17.0.2",
-		"tinycolor2": "^1.6.0"
+		"@remnote/plugin-sdk": "0.0.46",
+		"react": "17.0.2",
+		"react-dom": "17.0.2"
 	},
 	"devDependencies": {
-		"@pmmmwh/react-refresh-webpack-plugin": "^0.5.17",
-		"@types/node": "^18.0.3",
-		"@types/react": "^17.0.2",
-		"@types/react-dom": "^17.0.2",
-		"autoprefixer": "^10.4.7",
-		"bestzip": "^2.2.1",
-		"concurrently": "^7.2.2",
-		"copy-webpack-plugin": "^11.0.0",
-		"cross-env": "^7.0.3",
-		"css-loader": "^6.7.1",
-		"esbuild-loader": "^4.4.2",
-		"html-webpack-plugin": "^5.5.0",
-		"mini-css-extract-plugin": "^2.6.1",
-		"postcss": "^8.4.14",
-		"postcss-import": "^14.1.0",
-		"postcss-loader": "^7.0.0",
-		"react-refresh": "^0.14.0",
-		"shx": "^0.3.4",
-		"tailwindcss": "^3.1.5",
-		"ts-node": "^10.9.1",
-		"typescript": "^4.7.4",
-		"webpack": "^5.104.1",
-		"webpack-cli": "^4.10.0",
-		"webpack-dev-server": "^5.2.3"
+		"@types/react": "17.0.94",
+		"@types/react-dom": "17.0.26",
+		"esbuild": "0.28.2",
+		"fflate": "0.8.4",
+		"playwright-core": "1.66.0",
+		"prettier": "3.10.3",
+		"typescript": "7.0.2"
 	}
 }
