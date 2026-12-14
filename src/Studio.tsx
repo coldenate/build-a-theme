@@ -51,11 +51,24 @@ export function Studio({ initial, legacy, enabled, save, close }: Props) {
 		<main className="bat">
 			<style>{css}</style>
 			<header>
-				<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-					<rect width="32" height="32" rx="9" fill="#6548d8" />
-					<path fill="#b5a7ff" d="M5 20L16 14 27 20 16 26Z" />
-					<path fill="#ded6ff" d="M5 16L16 10 27 16 16 22Z" />
-					<path fill="white" d="M5 12L16 6 27 12 16 18Z" />
+				<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+					<defs>
+						<linearGradient
+							id="bat-logo"
+							gradientUnits="userSpaceOnUse"
+							x1="12"
+							y1="6"
+							x2="44"
+							y2="56"
+						>
+							<stop stopColor="#8365fc" />
+							<stop offset="1" stopColor="#5333c8" />
+						</linearGradient>
+					</defs>
+					<rect width="64" height="64" rx="17" fill="url(#bat-logo)" />
+					<path fill="#b5a7ff" d="M10 41L32 29 54 41 32 53Z" />
+					<path fill="#ded6ff" d="M10 33L32 21 54 33 32 45Z" />
+					<path fill="white" d="M10 25L32 13 54 25 32 37Z" />
 				</svg>
 				<h1>Build a Theme</h1>
 				<span className="status" role="status">
