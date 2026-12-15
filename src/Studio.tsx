@@ -3,7 +3,30 @@ import { cleanName, decode, encode, keys, presets, roles, type Role, type Theme 
 import { writer } from "./settings.ts";
 import { Preview, pages } from "./Preview.tsx";
 import { Picker } from "./Picker.tsx";
+import mobile from "./mobile.css";
+import study from "./mobile-study.css";
 import css from "./studio.css";
+
+function HistoryArrow({ redo = false }: { redo?: boolean }) {
+	return (
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 24 24"
+			width="19"
+			height="19"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path
+				transform={redo ? "translate(24 0) scale(-1 1)" : undefined}
+				d="M8 4 3 9l5 5M3 9h12a5.5 5.5 0 0 1 0 11h-4"
+			/>
+		</svg>
+	);
+}
 
 type Props = {
 	initial: Theme;
@@ -15,7 +38,22 @@ type Props = {
 export function Studio({ initial, legacy, enabled, save, close }: Props) {
 	const [theme, setTheme] = useState(initial);
 	const [page, setPage] = useState(pages[0]);
-	const [role, select] = useState<Role>("accent");
+	const [role, setRole] = useState<Role>("accent");
+	const canvas = useRef<HTMLDivElement>(null);
+	const [editing, setEditing] = useState(false);
+	function select(next: Role) {
+		setRole(next);
+		if (window.matchMedia("(max-width:680px)").matches) {
+			setEditing(true);
+			requestAnimationFrame(() =>
+				canvas.current?.nextElementSibling?.scrollIntoView({ block: "end" }),
+			);
+		}
+	}
+	function backToPreview() {
+		setEditing(false);
+		canvas.current?.scrollIntoView({ block: "start" });
+	}
 	const [status, setStatus] = useState<"saved" | "saving" | "error">("saved");
 	const [sharing, setSharing] = useState(false);
 	const [past, setPast] = useState<Theme[]>([]);
@@ -49,7 +87,7 @@ export function Studio({ initial, legacy, enabled, save, close }: Props) {
 	}
 	return (
 		<main className="bat">
-			<style>{css}</style>
+			<style>{css + mobile + study}</style>
 			<header>
 				<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
 					<defs>
@@ -70,26 +108,45 @@ export function Studio({ initial, legacy, enabled, save, close }: Props) {
 					<path fill="#ded6ff" d="M10 33L32 21 54 33 32 45Z" />
 					<path fill="white" d="M10 25L32 13 54 25 32 37Z" />
 				</svg>
-				<h1>Build a Theme</h1>
-				<span className="status" role="status">
-					{status === "error" ? (
-						<button onClick={() => void persist(theme)}>Save failed · Retry</button>
-					) : status === "saving" ? (
-						"Saving…"
-					) : (
-						"✓ Saved"
-					)}
-				</span>
+				<div className="studio-title">
+					<h1>Build a Theme</h1>
+					<span className="status" role="status">
+						{status === "error" ? (
+							<button onClick={() => void persist(theme)}>Save failed · Retry</button>
+						) : status === "saving" ? (
+							"Saving…"
+						) : (
+							"✓ Saved"
+						)}
+					</span>
+				</div>
 				<div className="history">
 					<button aria-label="Undo" title="Undo" disabled={!past.length} onClick={undo}>
-						↶
+						<HistoryArrow />
 					</button>
 					<button aria-label="Redo" title="Redo" disabled={!future.length} onClick={redo}>
-						↷
+						<HistoryArrow redo />
 					</button>
 				</div>
-				<button className="share" onClick={() => setSharing(true)}>
-					Share / Import
+				<button
+					className="share"
+					aria-label="Share / Import"
+					onClick={() => setSharing(true)}
+				>
+					<span>Share / Import</span>
+					<svg
+						viewBox="0 0 24 24"
+						width="21"
+						height="21"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="1.8"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2" />
+					</svg>
 				</button>
 				{close && (
 					<button className="done" onClick={close} disabled={status === "saving"}>
@@ -136,9 +193,16 @@ export function Studio({ initial, legacy, enabled, save, close }: Props) {
 					<option value="original">Revert session</option>
 					{legacy && <option value="legacy">Restore previous version</option>}
 				</select>
-				<div className="tabs">
+				<div className="tabs" role="group" aria-label="Preview">
 					{pages.map((p) => (
-						<button key={p} aria-pressed={p === page} onClick={() => setPage(p)}>
+						<button
+							key={p}
+							aria-pressed={p === page}
+							onClick={() => {
+								setPage(p);
+								setEditing(false);
+							}}
+						>
 							{p}
 						</button>
 					))}
@@ -156,12 +220,13 @@ export function Studio({ initial, legacy, enabled, save, close }: Props) {
 				</label>
 			</div>
 			<div className="layout">
-				<div className="canvas">
+				<div className="canvas" ref={canvas}>
 					<Preview {...{ theme, page, select }} />
-					<p>Click a preview item or a color below to edit it.</p>
+					<p>Select a preview item or a color below to edit it.</p>
 				</div>
 				<Picker
 					key={role}
+					back={editing ? backToPreview : undefined}
 					{...{ theme, role }}
 					edit={(value, group) =>
 						edit({ ...theme, colors: { ...theme.colors, [role]: value } }, group)
@@ -182,9 +247,14 @@ export function Studio({ initial, legacy, enabled, save, close }: Props) {
 										aria-pressed={role === k}
 										aria-label={roles[k][0]}
 										title={roles[k][0]}
-										style={{ background: theme.colors[k] }}
+										style={
+											{ "--swatch": theme.colors[k] } as React.CSSProperties
+										}
 										onClick={() => select(k)}
-									/>
+									>
+										{" "}
+										<span>{roles[k][0]}</span>
+									</button>
 								))}
 							</div>
 						</section>

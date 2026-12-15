@@ -1,8 +1,34 @@
 import type { CSSProperties, ReactNode } from "react";
 import { roles, variables, type Theme, type Role } from "./theme.ts";
 
-export const pages = ["Editor", "Queue", "Workspace"];
-type Props = { theme: Theme; page: string; select: (key: Role) => void };
+import { SearchPreview } from "./SearchPreview.tsx";
+import { TutorPreview } from "./TutorPreview.tsx";
+import { ReaderPreview } from "./ReaderPreview.tsx";
+import { HomePreview } from "./HomePreview.tsx";
+import { TablesPreview } from "./TablesPreview.tsx";
+import { PhoneNav } from "./PhoneNav.tsx";
+import { PreviewSidebar, DocumentActions } from "./PreviewSidebar.tsx";
+import { icon, type Glyph } from "./PreviewIcons.tsx";
+
+export type PreviewControls = {
+	spot: (role: Role, children: ReactNode, kind?: string, background?: boolean) => JSX.Element;
+	fills: (role: Role, kind?: string) => JSX.Element;
+};
+
+const scenes = {
+	Search: SearchPreview,
+	"AI Tutor": TutorPreview,
+	"PDF Reader": ReaderPreview,
+	Tables: TablesPreview,
+	"Flashcards Home": HomePreview,
+};
+export type PreviewPage = "Editor" | "Queue" | keyof typeof scenes;
+export const pages: PreviewPage[] = [
+	"Editor",
+	"Queue",
+	...(Object.keys(scenes) as (keyof typeof scenes)[]),
+];
+type Props = { theme: Theme; page: PreviewPage; select: (key: Role) => void };
 export function Preview({ theme, page, select }: Props) {
 	const { colors } = theme;
 	function spot(key: Role, children: ReactNode, kind = "", background = false) {
@@ -21,138 +47,168 @@ export function Preview({ theme, page, select }: Props) {
 		);
 	}
 	const fills = (key: Role, kind = "") => spot(key, null, "fill " + kind, true);
-	const queue = page === "Queue";
-	return (
-		<div
-			className={"mock " + (queue ? "queue" : "")}
-			style={variables(colors) as CSSProperties}
-		>
-			{fills(queue ? "sidebar" : "page")}
-			<div className="bar">
-				{spot("hint", "☰", "hamburger")}
-				{spot(
-					"muted",
-					queue
-						? "Flashcards   /   Daily practice"
-						: "Field journal   /   " +
-								(page === "Editor" ? "Alpine lakes" : "All notes"),
-				)}
-				{spot("hint", "···", "dots")}
-			</div>
-			{queue ? (
-				<div className="practice">
-					<div className="progress">
-						{fills("border")}
-						{spot("accent", null, "completed", true)}
-					</div>
-					<div className="flashcard">
-						{fills("card")}
-						{spot("muted", "GEOGRAPHY   /   LAKES", "eyebrow")}
-						{spot("text", "Why do glacial lakes look blue?", "question")}
-						{spot("accent", "Show answer", "primary", true)}
-					</div>
-					<div className="ratings">
-						{spot("red", "Again")}
-						{spot("orange", "Hard")}
-						{spot("green", "Good")}
-						{spot("blue", "Easy")}
-					</div>
-				</div>
-			) : (
+	if (page === "Editor") {
+		const item = (role: Role, glyph: Glyph, label: string, kind = "") =>
+			spot(
+				role,
 				<>
-					<nav>
-						{fills("sidebar")}
-						{spot("text", "◩   Field journal", "notebook")}
-						{spot("muted", "⌕   Search")}
-						{spot("muted", "▤   Flashcards")}
-						{spot("hint", "PINNED", "eyebrow")}
-						{spot("accent", "▱   Alpine lakes", "active-note")}
-						{spot("muted", "▱   Wildflowers")}
-						{spot("muted", "▱   Trail maps")}
-						{spot("border", null, "divider", true)}
-						{spot("disabled", "＋   Add a note")}
-						{spot("scroll", null, "scrollbar", true)}
-					</nav>
-					{page === "Editor" ? (
-						<article>
-							{spot("accent", <Landscape />, "cover")}
-							{spot("text", "Alpine lakes", "headline")}
-							{spot("muted", "Field notes  ·  July 16", "byline")}
-							<div className="line">
-								{spot("hint", "•")}
-								{spot("text", "Glaciers carve deep basins.")}
+					{icon(glyph)}
+					{label}
+				</>,
+				kind,
+			);
+		return (
+			<div
+				className="mock editor bat-with-sidebar"
+				style={variables(colors) as CSSProperties}
+			>
+				{fills("page")}
+				<PreviewSidebar spot={spot} fills={fills} active="Alpine lakes" />
+				<article>
+					<DocumentActions spot={spot} />
+					<div className="bat-phone-doc-tools">
+						{spot("text", icon("right"), "bat-phone-back")}
+						{spot(
+							"text",
+							<>
+								{icon("cards")}
+								<small>3</small>
+							</>,
+							"bat-phone-due",
+						)}
+						{spot("muted", icon("upload"))}
+						{spot("muted", icon("more"))}
+					</div>
+					<div className="doc-body">
+						{spot("text", "Alpine lakes", "headline")}
+						<div className="doc-meta">
+							{item("hint", "upload", "Upload PDF/PPT")}
+							{item("hint", "tag", "Tag")}
+							{item("hint", "mic", "Record")}
+						</div>
+						<div className="bat-rem-tree">
+							<div>
+								{spot("text", <strong>Glacial lakes</strong>)}
+								{spot("muted", "→")}
+								{spot(
+									"text",
+									<>
+										Form in{" "}
+										<span className="bat-basin-detail">glacier-carved </span>
+										basins
+									</>,
+								)}
 							</div>
-							<div className="line">
-								{spot("hint", "•")}
+							<div className="child">
+								{spot("text", <em>Color</em>)}
+								{spot("muted", "→")}
 								{spot("yellow", "Rock flour", "mark")}
 								{spot("text", "scatters light.")}
 							</div>
-							<div className="line">
-								{spot("hint", "•")}
-								{spot("accent", "See also → Moraine Lake", "link")}
+							<div className="child">
+								{spot("text", "Example:")}
+								{spot("accent", "Moraine Lake")}
 							</div>
-						</article>
-					) : (
-						<article className="workspace">
-							{spot("text", "All notes", "headline")}
-							{spot("inset", "⌕    Find a document…", "search", true)}
-							<section>
-								{fills("panel")}
-								{spot("hint", "RECENT DOCUMENTS", "eyebrow")}
-								{spot("hover", "▱   Alpine lakes", "result", true)}
-								{spot("text", "▱   Wildflowers", "result")}
-								{spot("border", null, "divider", true)}
-								{spot("accent", "＋   New document", "result")}
-							</section>
-						</article>
+							<div className="folded">
+								{spot("hint", icon("right"))}
+								{spot("text", "Seasonal changes")}
+							</div>
+							<div>
+								{spot("border", icon("box"))}
+								{spot("text", "Compare water samples")}
+							</div>
+							<div className="subdoc">
+								{item("text", "file", "Field observations")}
+							</div>
+						</div>
+					</div>
+					<PhoneNav spot={spot} />
+				</article>
+			</div>
+		);
+	}
+	if (page === "Queue") {
+		function grade(role: Role, glyph: Glyph, label: string, interval: string) {
+			return spot(
+				role,
+				<>
+					{icon(glyph)}
+					<span>{label}</span>
+					<small>{interval}</small>
+				</>,
+				"bat-grade",
+			);
+		}
+		return (
+			<div className="mock bat-queue" style={variables(colors) as CSSProperties}>
+				{fills("sidebar")}
+				<div className="bat-queue-top">
+					{spot("text", "Alpine lakes")}
+					{spot(
+						"text",
+						<>
+							{icon("cards")}
+							<span>
+								7<span> Left</span>
+							</span>
+						</>,
+						"bat-remaining",
 					)}
-				</>
-			)}
-		</div>
-	);
-}
-function Landscape() {
+					<div className="bat-actions">
+						{spot("text", icon("edit"))}
+						{spot("text", icon("skip"))}
+						{spot("text", icon("more"))}
+						{spot("text", icon("cross"))}
+					</div>
+				</div>
+				<div className="bat-track">
+					{fills("border")}
+					{spot("accent", null, "bat-complete", true)}
+					{spot(
+						"muted",
+						<svg
+							viewBox="0 0 20 20"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="1.6"
+							strokeLinecap="round"
+							aria-hidden="true"
+						>
+							<circle cx="9" cy="11" r="7" />
+							<circle cx="9" cy="11" r="3" />
+							<path d="M9 11 18 2m-4 4V3m0 3h3" />
+						</svg>,
+						"bat-phone-target",
+					)}
+				</div>
+				<div className="bat-study">
+					{fills("card")}
+					{spot("text", "Why do glacial lakes look turquoise?", "bat-question")}
+					{spot("border", null, "bat-separator", true)}
+					<div className="bat-answer">
+						{spot("accent", "Rock flour")}{" "}
+						{spot(
+							"text",
+							<>
+								<span className="bat-water-detail">suspended in the water </span>
+								scatters light.
+							</>,
+						)}
+					</div>
+					<div className="bat-grades">
+						{grade("red", "cross", "Forgot", "1 min")}
+						{grade("orange", "wave", "Hard", "12 hours")}
+						{grade("green", "check", "Good", "24 hours")}
+						{grade("blue", "bolt", "Easy", "4 days")}
+					</div>
+				</div>
+			</div>
+		);
+	}
+	const Scene = scenes[page];
 	return (
-		<svg viewBox="0 0 370 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-			<rect width="370" height="100" fill="var(--bat-page)" />
-			<rect width="370" height="100" fill="currentColor" opacity=".22" />
-			<circle cx="266" cy="36" r="22" fill="var(--bat-yellow)" />
-			<path
-				fill="currentColor"
-				opacity=".35"
-				d="M0 56L58 26 109 56 159 30 180 44 200 34 253 62 310 38 370 65V100H0Z"
-			/>
-			<path
-				fill="currentColor"
-				opacity=".72"
-				d="M0 68L65 43 96 56 142 16 223 73 293 53 328 29 370 54V100H0Z"
-			/>
-			<path
-				fill="white"
-				opacity=".85"
-				d="M119 36L142 16 167 34 147 27 141 32 136 27Z M313 39L328 29 348 41 328 35Z"
-			/>
-			<path fill="var(--bat-page)" opacity=".65" d="M0 73H370V100H0Z" />
-			<path
-				stroke="currentColor"
-				opacity=".45"
-				strokeWidth="2"
-				d="M120 80h38m66 1h30m-84 8h52m-75 6h40"
-			/>
-			<path
-				fill="currentColor"
-				d="M0 48Q40 58 89 79L151 100H0ZM370 40L325 64 286 74 251 80 225 100H370Z"
-			/>
-			<g fill="var(--bat-text)" opacity=".7">
-				<path d="M0 68L97 94 108 100H0ZM370 64L266 100H370Z" />
-				{[12, 29, 39, 64, 81, 302, 326, 342, 360].map((x, i) => (
-					<path
-						key={x}
-						transform={`translate(${x} ${i === 0 || i === 8 ? 78 : 95}) scale(${0.48 + (i % 3) * 0.23})`}
-						d="M0 -54L-10 -30H-6L-14 -15H-9L-17 0H17L9 -15H14L6 -30H10Z"
-					/>
-				))}
-			</g>
-		</svg>
+		<div className="mock bat-scene" style={variables(colors) as CSSProperties}>
+			<Scene spot={spot} fills={fills} />
+		</div>
 	);
 }

@@ -23,8 +23,13 @@ function rgb({ h, s, v }: ReturnType<typeof hsv>) {
 	);
 }
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
-type Props = { theme: Theme; role: Role; edit: (value: string, group?: string) => void };
-export function Picker({ theme, role, edit }: Props) {
+type Props = {
+	back?: () => void;
+	theme: Theme;
+	role: Role;
+	edit: (value: string, group?: string) => void;
+};
+export function Picker({ theme, role, edit, back }: Props) {
 	const color = theme.colors[role];
 	const [point, setPoint] = useState(() => hsv(color));
 	const [draft, setDraft] = useState(color);
@@ -60,6 +65,11 @@ export function Picker({ theme, role, edit }: Props) {
 			<div className="role-heading">
 				<span className="chip" style={{ background: color }} />
 				<strong>{roles[role][0]}</strong>
+				{back && (
+					<button className="back-preview" onClick={back}>
+						View preview ↑
+					</button>
+				)}
 			</div>
 			<p>{roles[role][1]}</p>
 			<div

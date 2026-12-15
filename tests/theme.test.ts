@@ -14,15 +14,7 @@ import {
 	sample,
 	variables,
 } from "../src/theme.ts";
-import {
-	backup,
-	initialize,
-	migrate,
-	readTheme,
-	resolveTheme,
-	storageKey,
-	writer,
-} from "../src/settings.ts";
+import { backup, initialize, migrate, readTheme, storageKey, writer } from "../src/settings.ts";
 
 const css = readFileSync(new URL("../src/theme.css", import.meta.url), "utf8");
 
@@ -140,27 +132,20 @@ test("migrate old IDs, preserve mode, default missing or invalid values", () => 
 	assert.equal(migrate({ text: "fff" }).mode, "light");
 });
 
-test("settings layer changes only edited fields, including mode and name", () => {
-	const fields = { base: "#112233", type: "light", name: "Custom" };
-	const snapshot = { code: encode(presets[1]), fields };
-	assert.deepEqual(resolveTheme(snapshot, fields), presets[1]);
-	const changed = resolveTheme(snapshot, {
-		base: "#123456",
-		name: "Two",
-		type: "light",
-		text: "broken",
-	});
-	assert.equal(changed.colors.page, "#123456");
-	assert.equal(changed.colors.text, presets[1].colors.text);
-	assert.equal(changed.name, "Two");
-	assert.equal(changed.mode, "dark");
-	assert.equal(resolveTheme({ ...snapshot, fields: {} }, fields).mode, "light");
-	assert.equal(resolveTheme(snapshot, { base: "" }).colors.page, presets[1].colors.page);
+test("a saved 1.0 palette ignores legacy settings, even from a different KB", async () => {
+	const plugin = mock({ name: "Previous", type: "dark", base: "abc" });
+	await plugin.storage.setSynced(storageKey, { code: encode(presets[2]), fields: {} });
+	plugin.settings.registerStringSetting = async () =>
+		assert.fail("legacy controls registered again");
+	await initialize(plugin);
+	assert.deepEqual(await readTheme(plugin), presets[2]);
+	assert.equal(await backup(plugin), undefined);
 });
 
 function mock(fields: Record<string, string>) {
 	const store = new Map();
 	let synced = false;
+	const registered = new Set<string>();
 	return {
 		app: {
 			waitForInitialSync: async () => {
@@ -168,8 +153,19 @@ function mock(fields: Record<string, string>) {
 			},
 		},
 		settings: {
+			registerStringSetting: async ({
+				id,
+				defaultValue,
+			}: {
+				id: string;
+				defaultValue: string;
+			}) => {
+				assert.equal(defaultValue, "");
+				registered.add(id);
+			},
 			getSetting: async (id: string) => {
 				assert(synced);
+				assert(registered.has(id));
 				return fields[id];
 			},
 		},
@@ -185,11 +181,11 @@ test("upgrade runs once, preserves the original palette and leaves original sett
 	const fields = { base: "abc", type: "dark" };
 	const plugin = mock(fields);
 	await initialize(plugin);
-	const { theme, fields: baseline } = await readTheme(plugin);
+	const theme = await readTheme(plugin);
 	assert.deepEqual(theme, migrate(fields));
-	await plugin.storage.setSynced(storageKey, { code: encode(presets[2]), fields: baseline });
+	await plugin.storage.setSynced(storageKey, { code: encode(presets[2]) });
 	await initialize(plugin);
-	assert.deepEqual((await readTheme(plugin)).theme, presets[2]);
+	assert.deepEqual(await readTheme(plugin), presets[2]);
 	assert.deepEqual(await backup(plugin), theme);
 	assert.deepEqual(fields, { base: "abc", type: "dark" });
 });
@@ -198,7 +194,7 @@ test("a fresh install starts in the current appearance without a legacy backup",
 	for (const dark of [true, false]) {
 		const plugin = mock({});
 		await initialize(plugin, dark);
-		assert.equal((await readTheme(plugin)).theme.mode, dark ? "dark" : "light");
+		assert.equal((await readTheme(plugin)).mode, dark ? "dark" : "light");
 		assert.equal(await backup(plugin), undefined);
 	}
 });
@@ -233,4 +229,14 @@ test("contrast samples match printed text and tinted backgrounds", () => {
 	assert.equal(sample(colors, "yellow").background, "#858585");
 	assert.equal(sample(colors, "card").background, colors.card);
 	assert.equal(sample(colors, "accent").color, colors.accent);
+});
+
+test("an SDK read failure cannot replace a saved palette with defaults", async () => {
+	const plugin = mock({});
+	plugin.settings.getSetting = async () => {
+		throw new Error("Cannot read properties of undefined (reading 'defaultValue')");
+	};
+	await assert.rejects(initialize(plugin), /defaultValue/);
+	assert.equal(await plugin.storage.getSynced(storageKey), undefined);
+	assert.equal(await backup(plugin), undefined);
 });

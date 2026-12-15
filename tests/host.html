@@ -26,6 +26,7 @@
 			display: none;
 		}
 	</style>
+	<style id="launcher"></style>
 	<style id="theme"></style>
 	<body class="light">
 		<script>
@@ -41,6 +42,7 @@
 							name: "Evening",
 						}
 					: {};
+			const registered = new Set();
 			const storage = {};
 			const commands = [];
 			const calls = [];
@@ -99,14 +101,24 @@
 						document.querySelector("iframe[name=studio]").remove();
 						return;
 					case "registerCSS":
-						document.querySelector("#theme").textContent = args.css;
+						document.querySelector(
+							args.id === "studio-launcher" ? "#launcher" : "#theme",
+						).textContent = args.css;
 						break;
 					case "registerBooleanSetting":
 					case "registerDropdownSetting":
 					case "registerStringSetting":
+						registered.add(args.id);
 						settings[args.id] ??= args.defaultValue;
 						break;
 					case "getSetting":
+						if (!registered.has(args.settingId)) {
+							send(source, {
+								messageId,
+								error: "Unregistered setting " + args.settingId,
+							});
+							return;
+						}
 						response = settings[args.settingId];
 						break;
 					case "getSynced":

@@ -1,0 +1,221 @@
+.bat .bat-tables article {
+	container-type: inline-size;
+}
+.bat .bat-survey {
+	width: 87%;
+	margin: 6px auto 0;
+	font-size: 11px;
+}
+.bat .bat-survey :where(button:not(.fill), .bat-survey-tools, .bat-survey-meta) {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+.bat .bat-survey .bat-survey-meta {
+	font-size: 10px;
+	gap: 10px;
+	margin: 10px 0 26px;
+}
+.bat .bat-survey .bat-survey-tools {
+	gap: 9px;
+	margin: 0 0 7px;
+}
+.bat .bat-survey-tools .bat-survey-label {
+	margin-right: auto;
+	font-weight: 700;
+	font-size: 12px;
+}
+.bat .bat-survey .bat-survey-add {
+	background: color-mix(in srgb, var(--bat-accent) 12%, transparent);
+	padding: 3px 6px;
+	font-size: 10px;
+	font-weight: 600;
+	gap: 3px;
+}
+.bat .bat-survey-grid {
+	padding-left: 8px;
+	position: relative;
+	isolation: isolate;
+}
+.bat .bat-survey-edge {
+	width: 1px;
+}
+.bat .bat-survey-edge::after {
+	content: "";
+	position: absolute;
+	inset: 0 -4px;
+}
+.bat .bat-survey table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+.bat .bat-survey tr {
+	border-bottom: 1px solid var(--bat-border);
+}
+.bat .bat-survey th,
+.bat .bat-survey td {
+	height: 28px;
+	padding: 0 5px;
+}
+.bat .bat-survey th:first-child {
+	width: 37%;
+}
+.bat .bat-survey th:last-child {
+	width: 24px;
+}
+.bat .bat-survey th button {
+	font-weight: 600;
+	font-size: 10px;
+}
+.bat .bat-survey tbody tr:nth-child(2) {
+	background: color-mix(in srgb, var(--bat-accent) 10%, transparent);
+}
+.bat .bat-survey tbody tr:nth-child(2) td:first-child {
+	box-shadow: inset 0 0 0 1px var(--bat-accent);
+}
+.bat .bat-survey .bat-survey-tag {
+	font-size: 10px;
+	padding: 1px 5px;
+	color: var(--bat-text);
+}
+.bat .bat-survey-row {
+	margin: 6px 5px;
+	font-size: 10px;
+}
+@container (max-width:405px) {
+	.bat .bat-survey {
+		width: 93%;
+		font-size: 10px;
+	}
+	.bat .bat-survey .bat-survey-tools {
+		gap: 5px;
+	}
+	.bat .bat-survey .bat-survey-expand,
+	.bat .bat-survey .bat-survey-settings {
+		display: none;
+	}
+	.bat .bat-survey .bat-survey-meta {
+		margin: 5px 0 16px;
+		font-size: 9px;
+	}
+	.bat .bat-survey :is(th, td) {
+		padding: 0 3px;
+	}
+	.bat .bat-survey .bat-survey-tag {
+		font-size: 9px;
+		padding: 1px 3px;
+	}
+}
+.bat .bat-survey-tools :is(.bat-survey-toggle, .bat-survey-cards) {
+	display: none;
+}
+@media (max-width: 680px) {
+	.bat .bat-tables.bat-with-sidebar {
+		grid-template-rows: minmax(0, 1fr) auto;
+	}
+	.bat .bat-survey-tools .bat-survey-sort {
+		display: none;
+	}
+	.bat .bat-tables .bat-survey {
+		width: 92%;
+		margin: 3px auto 0;
+		font-size: 12px;
+	}
+	.bat .bat-survey .headline {
+		font-size: 20px;
+	}
+	.bat .bat-survey .bat-survey-meta {
+		font-size: 10px;
+		margin: 2px 0 10px;
+		justify-content: space-between;
+		gap: 4px;
+	}
+	.bat .bat-survey-meta button {
+		min-height: 25px;
+	}
+	.bat .bat-survey .bat-survey-tools {
+		flex-wrap: wrap;
+		justify-content: end;
+		gap: 1px;
+		margin: 0 0 3px;
+	}
+	.bat .bat-survey-tools button:not(.fill) {
+		min-height: 27px;
+		min-width: 28px;
+		justify-content: center;
+	}
+	.bat .bat-survey-tools button.bat-survey-label {
+		width: calc(100% - 32px);
+		justify-content: start;
+		font-size: 13px;
+		padding-left: 5px;
+	}
+	.bat .bat-survey-label svg {
+		display: none;
+	}
+	.bat .bat-survey-label::before {
+		content: "";
+		width: 4px;
+		height: 4px;
+		margin-right: 5px;
+		background: currentColor;
+		border-radius: 50%;
+	}
+	.bat
+		.bat-survey-tools
+		:is(.bat-survey-toggle, .bat-survey-cards, .bat-survey-settings, .bat-survey-expand) {
+		display: flex;
+	}
+	.bat .bat-survey-tools .bat-survey-toggle {
+		width: 28px;
+	}
+	.bat .bat-survey-tools .bat-survey-add {
+		font-size: 11px;
+		padding: 2px 5px;
+		gap: 2px;
+	}
+	.bat .bat-survey :is(th, td) {
+		height: 34px;
+		padding: 0 3px;
+	}
+	.bat .bat-survey :is(th, td) button {
+		min-height: 26px;
+	}
+	.bat .bat-survey th button {
+		font-size: 11px;
+	}
+	.bat .bat-survey .bat-survey-tag {
+		font-size: 11px;
+		padding: 1px 4px;
+	}
+	.bat .bat-survey-row {
+		font-size: 12px;
+		min-height: 28px;
+		margin: 4px 3px;
+	}
+
+	@container (max-width:350px) {
+		.bat .bat-survey :is(th, td):last-child {
+			display: none;
+		}
+		.bat .bat-survey th:first-child {
+			width: 39%;
+		}
+		.bat .bat-survey th:nth-child(2) {
+			width: 26%;
+		}
+		.bat .bat-survey th svg {
+			display: none;
+		}
+		.bat .bat-survey .bat-survey-meta {
+			font-size: 9px;
+		}
+		.bat .bat-survey .bat-survey-tag {
+			font-size: 10px;
+		}
+		.bat .bat-survey td button {
+			font-size: 11px;
+		}
+	}
+}

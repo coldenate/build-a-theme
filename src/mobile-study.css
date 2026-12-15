@@ -1,0 +1,170 @@
+.bat .bat-phone-doc-tools,
+.bat .bat-phone-target {
+	display: none;
+}
+
+@media (max-width: 680px) {
+	.bat .mock.editor,
+	.bat .mock.bat-queue {
+		container-type: inline-size;
+	}
+	.bat .editor .doc-actions,
+	.bat .editor .doc-meta button:nth-child(2),
+	.bat .bat-queue .bat-actions button:first-child,
+	.bat .bat-remaining span span {
+		display: none;
+	}
+	.bat .bat-phone-doc-tools {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		padding: 3px 6px;
+	}
+	.bat .bat-phone-doc-tools button,
+	.bat .bat-queue .bat-actions button {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+	}
+	.bat .bat-phone-doc-tools svg,
+	.bat .bat-queue .bat-actions svg {
+		width: 17px;
+		height: 17px;
+	}
+	.bat .bat-phone-back {
+		margin-right: auto;
+	}
+	.bat .bat-phone-back svg {
+		transform: rotate(180deg);
+	}
+	.bat .bat-phone-due small {
+		position: absolute;
+		top: 1px;
+		right: 1px;
+		background: var(--bat-red);
+		color: var(--bat-page);
+		width: 14px;
+		border-radius: 50%;
+		font: bold 10px/14px system-ui;
+		text-align: center;
+	}
+	.bat .editor .doc-body {
+		flex: 1;
+		width: 89%;
+		margin-top: 8px;
+		font-size: clamp(12px, 4cqw, 14px);
+	}
+	.bat .editor .doc-meta {
+		margin: 6px 0 18px;
+		font-size: 11px;
+	}
+	.bat .editor .doc-meta button {
+		padding: 3px 7px;
+	}
+	.bat .editor .bat-rem-tree > div {
+		min-height: 32px;
+	}
+	.bat .editor .bat-rem-tree button {
+		line-height: 24px;
+	}
+	.bat .editor .bat-rem-tree > div:not(.subdoc)::before {
+		top: 14px;
+	}
+	.bat .editor .bat-rem-tree .folded button:first-child {
+		padding: 5px 2px;
+	}
+	.bat .editor .bat-rem-tree .subdoc button {
+		gap: 6px;
+	}
+	@container (max-width: 337px) {
+		.bat .editor .bat-basin-detail {
+			display: none;
+		}
+	}
+
+	/* On phones the grades sit below the card stack, outside the answer surface. */
+	.bat .bat-queue .bat-queue-top {
+		grid-template-columns: 1fr auto;
+		padding: 0 6px 0 12px;
+		height: 36px;
+		font-size: 13px;
+	}
+	.bat .bat-queue .bat-actions {
+		gap: 0;
+	}
+	.bat .bat-queue .bat-remaining {
+		position: absolute;
+		right: 12px;
+		top: 36px;
+	}
+	.bat .bat-remaining svg {
+		color: inherit;
+		width: 16px;
+		height: 16px;
+	}
+	.bat .bat-queue .bat-track {
+		margin: 8px 0 0 12px;
+		height: 4px;
+		align-self: flex-start;
+		width: calc(100% - 80px);
+	}
+	.bat .bat-track button.fill,
+	.bat .bat-track .bat-complete {
+		border-radius: 5px;
+	}
+	.bat .bat-track .bat-phone-target {
+		display: grid;
+		place-items: center;
+		position: absolute;
+		left: 100%;
+		top: -10px;
+		width: 24px;
+		height: 24px;
+	}
+	.bat .bat-phone-target svg {
+		width: 16px;
+		height: 16px;
+	}
+	.bat .bat-queue .bat-study {
+		margin: 24px 0 86px;
+		width: calc(100% - 16px);
+		padding: 22px 13px 12px;
+		border-radius: 15px;
+		box-shadow:
+			0 -12px 0 -7px var(--bat-card),
+			0 -12px 0 -6px var(--bat-border),
+			0 -24px 0 -14px var(--bat-card),
+			0 -24px 0 -13px var(--bat-border);
+		font-size: clamp(13px, 4cqw, 15px);
+	}
+	.bat .bat-study .fill {
+		border-radius: 14px;
+	}
+	.bat .bat-study .bat-question {
+		font-size: 1.1em;
+	}
+	.bat .bat-study .bat-separator {
+		width: 45px;
+		margin: 10px 0;
+	}
+	@container (max-width: 380px) {
+		.bat .bat-water-detail {
+			display: none;
+		}
+	}
+	.bat .bat-grades {
+		position: absolute;
+		left: 0;
+		bottom: -78px;
+		gap: 5px;
+	}
+	.bat .bat-grade {
+		height: 70px;
+		border-radius: 8px;
+		font-size: 12px;
+	}
+	.bat .bat-grade small {
+		font-size: 10px;
+	}
+}

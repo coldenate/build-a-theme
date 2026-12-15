@@ -16,6 +16,14 @@
 :root body.bat-mode .bat-mode,
 :root body.bat-mode .queue-beautiful-chrome-color-mode--bat-mode {
 	--rn-clr-background-primary: var(--bat-page);
+	--rn-clr-background-base-surface: var(--bat-sidebar);
+	--rn-clr-background-inverse-secondary: var(--bat-muted);
+	--rn-clr-content-inverse-secondary: var(--bat-sidebar);
+	--rn-clr-content-inverse-tertiary: var(--bat-inset);
+	--rn-clr-content-on-color-inverse: var(--bat-accent);
+	--rn-clr-border-state-disabled: var(--bat-disabled);
+	--rn-clr-border-inverse-opaque: var(--bat-muted);
+	--rn-clr-border-inverse-selected: var(--bat-accent);
 	--rn-clr-background-secondary: var(--bat-sidebar);
 	--rn-clr-background-tertiary: var(--bat-inset);
 	--rn-clr-background--hovered: var(--bat-hover);
@@ -41,6 +49,23 @@
 	--rn-clr-background-positive: var(--bat-green);
 	--rn-clr-background-negative: var(--bat-red);
 	--rn-clr-background-warning: var(--bat-yellow);
+	--rn-clr-content-warning: color-mix(in srgb, var(--bat-yellow) 48%, var(--bat-text));
+	--rn-clr-background-light-warning: color-mix(in srgb, var(--bat-yellow) 12%, var(--bat-page));
+	--rn-clr-background-light-warning--hovered: color-mix(
+		in srgb,
+		var(--bat-yellow) 22%,
+		var(--bat-page)
+	);
+	--rn-clr-border-warning: color-mix(in srgb, var(--bat-yellow) 48%, var(--bat-border));
+	--rn-clr-background-light-positive: color-mix(in srgb, var(--bat-green) 12%, var(--bat-page));
+	--rn-clr-background-light-positive--hovered: color-mix(
+		in srgb,
+		var(--bat-green) 22%,
+		var(--bat-page)
+	);
+	--rn-clr-border-positive: color-mix(in srgb, var(--bat-green) 48%, var(--bat-border));
+	--rn-clr-background-light-negative: color-mix(in srgb, var(--bat-red) 12%, var(--bat-page));
+	--rn-clr-border-negative: color-mix(in srgb, var(--bat-red) 48%, var(--bat-border));
 	--rn-clr-background-elevation-5: var(--bat-panel);
 	--rn-clr-background-elevation-10: var(--bat-panel);
 	--rn-clr-background-elevation-15: var(--bat-panel);
@@ -75,11 +100,28 @@
 		.queue-beautiful-preview-box,
 		.queue-beautiful-box,
 		.queue-beautiful-mobile-bottom-controls,
+		.queue-beautiful-fullscreen-bottom-controls,
+		.queue-beautiful-page-background,
+		.queue-beautiful-page-background--mobile-device,
 		.queue-beautiful-embed-container,
 		.queue-beautiful-chrome-color-mode--bat-mode
 	) {
 	--beautiful-queue-box-bg: var(--bat-card);
 	--beautiful-queue-box-edge: var(--bat-border);
+	--beautiful-queue-box-edge-top: var(--bat-border);
+	--beautiful-queue-mobile-surface-border: var(--bat-border);
+	--beautiful-queue-mobile-back-stack-card-bg: color-mix(
+		in srgb,
+		var(--bat-card) 75%,
+		var(--bat-sidebar)
+	);
+	--beautiful-queue-control-bg-active: var(--bat-inset);
+	--beautiful-queue-card-counter-phone-count-color: var(--bat-muted);
+	--beautiful-queue-progress-pending-icon-color: var(--bat-hint);
+	--beautiful-queue-progress-reached-from: var(--bat-orange);
+	--beautiful-queue-progress-reached-to: var(--bat-red);
+	--beautiful-queue-progress-checkpoint-streak-color: var(--bat-orange);
+	--beautiful-queue-progress-checkpoint-goal-color: var(--bat-red);
 	--beautiful-queue-progress-track: var(--bat-border);
 	--beautiful-queue-progress-fill: var(--bat-accent);
 	--beautiful-queue-choice-bg: var(--bat-panel);
@@ -94,4 +136,119 @@
 	body.bat-mode
 	:is(.queue-beautiful-box, .queue-beautiful-preview-box, .queue-beautiful-embed-container) {
 	background-color: var(--bat-card);
+}
+/* Keep the original artwork, but tint it with the page color. */
+:root body.bat-mode .rn-flashcards-page-container > div[style*="background-image"] {
+	background-color: var(--bat-page);
+	background-blend-mode: soft-light, luminosity;
+}
+:root body.bat-mode .rn-background-toolbar {
+	background-color: var(--bat-panel);
+	color: var(--bat-text);
+}
+:root body.bat-mode .border-gray-20:has(> .grid > [data-test="Go home"]),
+:root body.bat-mode [data-test="Card Preview Button"],
+:root body.bat-mode .simple-table-settings-content {
+	border-color: var(--bat-border);
+}
+:root body.bat-mode .rn-table-row-six-dot-menu {
+	background-color: var(--bat-inset);
+}
+/* Scope utility colors to app controls. Leave document ink, tags and PDF paper alone. */
+:root
+	body.bat-mode
+	:is(
+		[data-cy="omnibar"],
+		.rn-table-header,
+		.rn-background-toolbar,
+		.rn-all-notes__top-bar,
+		.rn-flashcards-page-container,
+		[data-test="AI Tutor Page"],
+		[data-cy="pdf-viewer-right-panel"]
+	)
+	:is(.border-gray-10, .border-gray-15, .border-gray-20, .border-gray-30) {
+	border-color: var(--bat-border);
+}
+:root
+	body.bat-mode
+	:is(
+		[data-cy="omnibar"],
+		.rn-table-header,
+		.rn-background-toolbar,
+		.rn-all-notes__top-bar,
+		.rn-flashcards-page-container,
+		[data-test="AI Tutor Page"]
+	)
+	:is(.text-gray-40, .text-gray-50, .text-gray-60) {
+	color: var(--bat-muted);
+}
+:root body.bat-mode .rn-omnibar__input input::placeholder {
+	color: var(--bat-hint);
+}
+:root
+	body.bat-mode
+	:is(.tiny-scrollbar, .smaller-scrollbar, .rn-omnibar__content, .rn-flashcards-page-container) {
+	scrollbar-color: var(--bat-scroll) transparent;
+}
+/* Only recolor the default header fill. Authored cell fills omit this class. */
+:root body.bat-mode .table-cell-or-list-container.\!bg-gray-5 {
+	--rn-colors-gray-5: var(--bat-sidebar);
+	--rn-colors-gray-5-val: var(--bat-sidebar-rgb);
+}
+:root
+	body.bat-mode
+	:is(
+		.table-cell-or-list-container.border-gray-30,
+		.rn-table-row-container.border-gray-20,
+		.rn-table-row-for-sticky,
+		.TreeNode.tree-node--children.border-gray-20
+	) {
+	border-color: var(--bat-border);
+}
+:root body.bat-mode .table-cell-or-list-container.ring-blue-60 {
+	--tw-ring-color: var(--bat-accent);
+}
+:root body.bat-mode [data-test="Add Button Mobile"] > .rounded-full {
+	background-color: var(--bat-accent);
+	color: var(--bat-on-accent);
+}
+:root body.bat-mode .rn-omnibar__top-bar {
+	--rn-colors-blue-70: var(--bat-accent);
+	--rn-colors-gray-40: var(--bat-muted);
+	--rn-colors-gray-40-val: var(--bat-muted-rgb);
+}
+:root
+	body.bat-mode
+	:is(
+		.rn-omnibar__input.bg-gray-5,
+		.pdf-viewer__find__text,
+		.bg-gray-5:has(> .pdf-viewer__find__text)
+	) {
+	background-color: var(--bat-inset);
+}
+:root body.bat-mode .rn-omnibar__content .bg-gray-10 {
+	background-color: var(--bat-inset);
+	color: var(--bat-muted);
+}
+/* The selected segment and its track originally inherited the same panel color. */
+:root body.bat-mode .rn-fontsize-medium:has(> [data-test^="segmented-picker-"]) {
+	background: var(--bat-inset);
+}
+:root
+	body.bat-mode
+	.rn-fontsize-medium:has(> [data-test^="segmented-picker-"])
+	> .absolute.bg-gray-15 {
+	background: var(--bat-panel);
+	box-shadow: inset 0 0 0 1px var(--bat-border);
+}
+:root body.bat-mode [data-test^="segmented-picker-"].cursor-default {
+	color: var(--bat-accent);
+}
+/* DocumentDrawingCanvas uses this literal utility for the PDF surround and page gaps. */
+:root body.bat-mode [class~="bg-[rgb(60,63,65)]"] {
+	background-color: var(--bat-inset);
+}
+:root body.bat-mode [data-test^="Canvas Toolbar "].bg-primary-5.text-primary-60 {
+	background-color: var(--bat-hover);
+	color: var(--bat-accent);
 }

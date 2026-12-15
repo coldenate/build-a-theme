@@ -1,0 +1,22 @@
+/* Keep the 0.4 migration fields out of Plugin Settings. */
+label:has(> .rn-settings__setting[data-cy^="Build a Theme legacy · "]),
+label:has(> .rn-settings__setting[data-cy^="Build a Theme legacy · "])
+	+ :is(.mb-3, .grow.bg-gray-10) {
+	display: none;
+}
+/* The setting description is a clickable label in RemNote's checkbox row. */
+.rn-settings__setting[data-cy="Build a Theme configurator"]
+	.flex:has(> div .rn-checkbox)
+	> div:has(> .rn-checkbox) {
+	display: none;
+}
+.rn-settings__setting[data-cy="Build a Theme configurator"] .cursor-pointer.select-none {
+	background: #5848c2;
+	color: white;
+	padding: 8px 14px !important;
+	border-radius: 7px;
+	font-weight: 600;
+}
+.rn-settings__setting[data-cy="Build a Theme configurator"] .cursor-pointer.select-none:hover {
+	background: #4839ad;
+}

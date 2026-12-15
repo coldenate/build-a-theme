@@ -155,7 +155,18 @@ export function renderCSS(template: string, theme: Theme) {
 		keys.some((k) => !/^#[0-9a-f]{6}$/i.test(theme.colors[k]))
 	)
 		throw new Error("Invalid palette");
-	const values = Object.entries(variables(theme.colors))
+	// RemNote's utility classes use space-separated RGB channels for opacity.
+	const channels = (hex: string) =>
+		hex
+			.slice(1)
+			.match(/../g)!
+			.map((pair) => parseInt(pair, 16))
+			.join(" ");
+	const values = Object.entries({
+		...variables(theme.colors),
+		"--bat-sidebar-rgb": channels(theme.colors.sidebar),
+		"--bat-muted-rgb": channels(theme.colors.muted),
+	})
 		.map(([key, value]) => key + ":" + value + ";")
 		.join("");
 	return template.replaceAll("bat-mode", theme.mode).replace("/* palette */", values);

@@ -1,0 +1,249 @@
+.bat .bat-reader {
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	height: 100%;
+	font-size: 11px;
+	pointer-events: none;
+}
+.bat .bat-reader button svg {
+	width: 13px;
+	height: 13px;
+}
+.bat .bat-reader-notes,
+.bat .bat-reader-source {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+.bat .bat-reader-notes {
+	border-right: 1px solid var(--bat-border);
+}
+.bat .bat-reader-bar,
+.bat .bat-reader-meta,
+.bat .bat-reader-tools,
+.bat .bat-reader-swatches {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.bat .bat-reader-bar {
+	justify-content: space-between;
+	padding: 0 10px;
+	height: 27px;
+	font-size: 10px;
+}
+.bat .bat-reader :is(.bat-reader-bar, .bat-reader-meta, .bat-reader-tools) button:not(.fill) {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 18px;
+}
+.bat .bat-reader-body {
+	padding: 4px 7%;
+}
+.bat .bat-reader-title {
+	font-weight: 700;
+	font-size: 20px;
+	letter-spacing: -0.5px;
+}
+.bat .bat-reader-meta {
+	font-size: 9px;
+	margin: 6px 0 24px;
+}
+.bat .bat-reader-meta button {
+	border: 1px solid var(--bat-border);
+	padding: 0 5px;
+}
+.bat .bat-reader-body > div:not(.bat-reader-meta) {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	min-height: 23px;
+}
+.bat .bat-reader-body > div:not(.bat-reader-meta)::before {
+	content: "";
+	width: 4px;
+	height: 4px;
+	margin: 0 3px;
+	border-radius: 50%;
+	background: var(--bat-text);
+}
+.bat .bat-reader-child {
+	border-left: 1px solid var(--bat-border);
+	margin-left: 5px;
+	padding-left: 12px;
+}
+.bat .bat-reader-highlight {
+	color: var(--bat-text) !important;
+	background: color-mix(in srgb, var(--bat-yellow) 48%, transparent);
+	padding: 0 2px;
+}
+.bat .bat-reader-tools {
+	position: relative;
+	isolation: isolate;
+	align-self: center;
+	margin: auto 0 18px;
+	box-shadow: 0 2px 8px #0002;
+	border: 1px solid var(--bat-border);
+	border-radius: 6px;
+	padding: 5px 12px;
+	gap: 14px;
+	font-size: 9px;
+}
+.bat .bat-reader-tools .fill {
+	border-radius: 5px;
+}
+.bat .bat-reader .bat-reader-tools button:not(.fill) {
+	flex-direction: column;
+	gap: 1px;
+}
+.bat .bat-reader-canvas {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	background: #3c3f41;
+	flex: 1;
+	min-height: 0;
+	pointer-events: auto;
+}
+.bat .bat-reader-paper {
+	width: min(83%, 254px);
+	height: 94%;
+	padding: 14px 17px;
+	background: white;
+	color: #191919;
+	font:
+		10px/1.23 Georgia,
+		serif;
+	overflow: hidden;
+}
+.bat .bat-reader-paper strong {
+	font-size: 15px;
+}
+.bat .bat-reader-paper p {
+	margin: 7px 0;
+	line-height: inherit;
+}
+.bat .bat-reader-paper svg {
+	width: 100%;
+	max-height: 68px;
+}
+.bat .bat-reader-paper em {
+	display: block;
+	font-size: 9px;
+	text-align: center;
+}
+.bat .bat-reader-paper span {
+	background: #fff2a5;
+}
+.bat .bat-reader-number {
+	position: absolute;
+	bottom: 5px;
+	right: 5px;
+	font-size: 9px;
+	padding: 2px 5px;
+	background: var(--bat-panel);
+}
+.bat .bat-reader-annotate {
+	border-top: 2px solid var(--bat-accent);
+	height: 30px;
+}
+.bat .bat-reader-pen {
+	padding: 3px;
+	background: color-mix(in srgb, var(--bat-accent) 12%, var(--bat-page));
+}
+.bat .bat-reader-swatches {
+	pointer-events: auto;
+}
+.bat .bat-reader-swatches i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+.bat .bat-reader-swatches i:nth-child(3) {
+	outline: 1px solid #ffc002;
+	outline-offset: 2px;
+}
+@container (max-width:530px) {
+	.bat .bat-reader-notes {
+		display: none;
+	}
+	.bat .bat-reader-source {
+		grid-column: 1/-1;
+	}
+}
+@container (max-width:570px) {
+	.bat .bat-reader-paper {
+		font-size: 9px;
+		padding: 10px 16px;
+	}
+	.bat .bat-reader-paper svg {
+		max-height: 56px;
+	}
+}
+.bat .bat-reader-phone {
+	display: none;
+}
+@media (max-width: 680px) {
+	.bat .bat-reader-notes,
+	.bat .bat-reader-source .bat-reader-bar,
+	.bat .bat-reader-number {
+		display: none;
+	}
+	.bat .bat-reader-source {
+		grid-column: 1/-1;
+	}
+	.bat .bat-reader-phone {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 2px;
+		padding: 3px 5px;
+		font-size: 13px;
+	}
+	.bat .bat-reader-phone button {
+		flex: 1;
+		display: grid;
+		place-items: center;
+		height: 36px;
+		max-width: 42px;
+	}
+	.bat .bat-reader-phone button svg {
+		width: 19px;
+		height: 19px;
+	}
+	.bat .bat-reader-back {
+		transform: rotate(180deg);
+	}
+	.bat .bat-reader-heading .bat-reader-name {
+		font-weight: 650;
+		flex: auto;
+		max-width: none;
+	}
+	.bat .bat-reader-paper {
+		width: min(95%, 290px);
+		height: 100%;
+		font-size: 11px;
+		padding: 18px;
+	}
+	.bat .bat-reader-paper strong {
+		font-size: 17px;
+	}
+	.bat .bat-reader-paper svg {
+		max-height: 80px;
+	}
+	.bat .bat-reader-paper em {
+		font-size: 10px;
+	}
+	.bat .bat-reader-controls {
+		background: linear-gradient(to right, var(--bat-accent) 7%, var(--bat-border) 7%)
+			bottom/100% 3px no-repeat;
+		padding-bottom: 6px;
+	}
+	.bat .bat-reader-selected {
+		background: var(--bat-inset);
+	}
+}

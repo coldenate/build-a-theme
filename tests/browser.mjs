@@ -7,7 +7,9 @@ import { extname } from "node:path";
 const files = unzipSync(readFileSync("PluginZip.zip"));
 const manifest = JSON.parse(new TextDecoder().decode(files["manifest.json"]));
 assert.equal(manifest.id, "omnitheme");
-assert.deepEqual(manifest.requiredScopes, []);
+assert.deepEqual(manifest.requiredScopes, [
+	{ type: "DescendantsOfName", remName: "Build a Theme (omnitheme)", level: "Read" },
+]);
 for (const name of [
 	"index.js",
 	"studio.js",
@@ -15,7 +17,11 @@ for (const name of [
 	"studio-sandbox.js",
 	"README.md",
 	"docs/development.md",
+	"docs/changelog.md",
 	"docs/editor.png",
+	"docs/queue.png",
+	"docs/search.png",
+	"theme.css",
 	"App.css",
 	"index.html",
 	"logo.png",
@@ -60,17 +66,71 @@ const open = async () => {
 };
 const start = async (query = "") => {
 	await page.goto("https://plugin.test/host.html" + query);
-	await page.waitForFunction(() => listeners.has("setting.changed:base"));
+	await page.waitForFunction(() => listeners.has("setting.changed:enabled"));
 };
 try {
 	await start();
 	await css("--bat-page:#ffffff");
-	await page.evaluate(() => change("base", "#123"));
-	await css("--bat-page:#112233");
-	await page.evaluate(() => change("base", "bad; } body {display:none}"));
-	await css("--bat-page:#ffffff");
+	// Check host utilities that previously retained stock colors on mobile.
+	const mobileColors = await page.evaluate(() => {
+		const probe = document.createElement("div");
+		probe.hidden = true;
+		probe.innerHTML = `
+			<div class="table-cell-or-list-container border-gray-30 !bg-gray-5" style="background-color:rgb(var(--rn-colors-gray-5-val));border-style:solid"></div>
+			<div class="rn-omnibar__input bg-gray-5"></div>
+			<div class="rn-fontsize-medium"><div class="absolute bg-gray-15"></div><div data-test="segmented-picker-0"></div></div>
+			<div class="bg-[rgb(60,63,65)]"></div>`;
+		document.body.append(probe);
+		const [header, search, track, surround] = probe.children;
+		const colors = [header, search, track, track.firstElementChild, surround].map(
+			(el) => getComputedStyle(el).backgroundColor,
+		);
+		colors.push(getComputedStyle(header).borderTopColor);
+		probe.remove();
+		return colors;
+	});
+	assert.deepEqual(mobileColors, [
+		"rgb(243, 243, 251)",
+		"rgb(236, 235, 246)",
+		"rgb(236, 235, 246)",
+		"rgb(255, 255, 255)",
+		"rgb(236, 235, 246)",
+		"rgb(220, 220, 234)",
+	]);
+	await page.waitForFunction(() => listeners.has("setting.changed:open-visual-configurator"));
+	// Only the two current controls have non-empty defaults.
+	assert.deepEqual(
+		await page.evaluate(() =>
+			Object.keys(settings)
+				.filter((id) => settings[id] !== "")
+				.sort(),
+		),
+		["enabled", "open-visual-configurator"],
+	);
+	assert.equal(await page.locator("iframe[name=studio]").count(), 0);
+	for (const value of [true, false]) {
+		await page.evaluate((value) => change("open-visual-configurator", value), value);
+		await button("Done").click();
+		await page.locator("iframe[name=studio]").waitFor({ state: "detached" });
+	}
 	await page.evaluate(() => change("enabled", false));
 	await page.waitForFunction(() => !document.querySelector("#theme").textContent);
+	// A RemNote text setting has its input beside the heading, inside a label.
+	assert.deepEqual(
+		await page.evaluate(() => {
+			const row = document.createElement("label");
+			row.innerHTML =
+				'<div class="rn-settings__setting" data-cy="Build a Theme legacy · base"></div><div><input></div>';
+			document.body.append(row);
+			const input = row.querySelector("input");
+			const hidden = input.getClientRects().length === 0;
+			row.firstElementChild.dataset.cy = "Other plugin";
+			const otherVisible = input.getClientRects().length > 0;
+			row.remove();
+			return { hidden, otherVisible };
+		}),
+		{ hidden: true, otherVisible: true },
+	);
 	await page.evaluate(() => change("enabled", true));
 	await css("--bat-page:#ffffff");
 	await open();
@@ -121,7 +181,7 @@ try {
 		await page.locator(".rn-queue").evaluate((el) => getComputedStyle(el).backgroundColor),
 		"rgb(170, 187, 204)",
 	);
-	await button("Workspace").click();
+	await button("Search").click();
 	await button("Edit Inset").click();
 	await field("Hex color").fill("#fff000");
 	await css("--bat-inset:#fff000");
@@ -162,9 +222,17 @@ try {
 	await button("Share / Import").click();
 	assert.equal(await field("Your theme code").inputValue(), code);
 	await button("Close").click();
-	for (const width of [980, 810, 760, 570, 390, 320]) {
+	for (const width of [980, 810, 760, 570, 390, 320, 290]) {
 		await page.setViewportSize({ width, height: 700 });
-		for (const name of ["Queue", "Workspace", "Editor"]) {
+		for (const name of [
+			"Queue",
+			"Search",
+			"AI Tutor",
+			"PDF Reader",
+			"Tables",
+			"Flashcards Home",
+			"Editor",
+		]) {
 			await button(name).click();
 			assert(
 				await ui.locator("main").evaluate((el) => el.scrollWidth <= el.clientWidth),
@@ -173,6 +241,34 @@ try {
 		}
 	}
 	assert.deepEqual(await page.evaluate(() => errors), []);
+	for (const selector of [
+		".tabs button",
+		".palette button",
+		".history button",
+		".hue",
+		".share",
+		"header .done",
+	]) {
+		assert(
+			await ui
+				.locator(selector)
+				.evaluateAll(
+					(els) =>
+						els.length > 0 &&
+						els.every(
+							(el) => el.clientHeight >= 42 && el.scrollWidth <= el.clientWidth + 1,
+						),
+				),
+			selector,
+		);
+	}
+	assert(
+		await ui.locator("header").evaluate((el) => el.clientHeight < 70),
+		"Mobile header should fit one row",
+	);
+	await ui.locator(".mock").getByText("Rock flour", { exact: true }).click();
+	assert.equal(await button("Yellow").getAttribute("aria-pressed"), "true");
+	await button("View preview ↑").click();
 	await button("Yellow").click();
 	await ui.getByText(/Text on yellow highlight/).waitFor();
 	await button("Share / Import").click();
@@ -184,29 +280,82 @@ try {
 	await css("body.dark");
 	await css("--bat-page:#171a29");
 	await open();
+	// Only RemNote's appearance controls the builder, even with a different preview.
+	const background = (selector) =>
+		ui.locator(selector).evaluate((el) => getComputedStyle(el).backgroundColor);
+	await ui.locator("body.dark").waitFor();
+	// RemNote's white token can resolve to black in a dark desktop widget.
+	await ui
+		.locator("body.dark")
+		.evaluate((el) => el.style.setProperty("--rn-colors-white", "#000"));
+	assert.equal(
+		await ui.locator("header h1").evaluate((el) => getComputedStyle(el).color),
+		"rgb(255, 255, 255)",
+	);
+	await ui.locator("body.dark").evaluate((el) => el.style.removeProperty("--rn-colors-white"));
+	for (const selector of ["header", ".palette", ".inspector", ".share"]) {
+		assert.equal(await background(selector), "rgb(35, 35, 41)");
+	}
+	await button("Share / Import").click();
+	assert.equal(await background("dialog"), "rgb(35, 35, 41)");
+	await button("Close").click();
+	const setAppearance = async (darkMode) => {
+		await page.evaluate(
+			(darkMode) => send(frames.studio, { eventId: "setDarkMode", args: { darkMode } }),
+			darkMode,
+		);
+		await ui.locator(darkMode ? "body.dark" : "body.light").waitFor();
+	};
+	await setAppearance(false);
+	assert.equal(await background("header"), "rgb(255, 255, 255)");
+	assert.equal(await background('[data-role="page"].fill'), "rgb(23, 26, 41)");
+	await setAppearance(true);
+	assert.equal(await background("header"), "rgb(35, 35, 41)");
 	await button("Queue").click();
 	await button("Study card").click();
 	await capture("queue");
-	await button("Workspace").click();
+	await button("Search").click();
 	await button("Panel").click();
-	await capture("workspace");
+	await capture("search");
+	// Clicking a sample control should select its color without writing a theme.
+	const storedTheme = await page.evaluate(() => JSON.stringify(storage));
+	for (const [tab, sample, role] of [
+		["Search", "Clear", "Secondary text"],
+		["AI Tutor", "Quiz Me", "Accent"],
+		["PDF Reader", "Rock flour", "Yellow"],
+		["Tables", "Turquoise", "Inset"],
+		["Flashcards Home", "Today’s Goal", "Text"],
+	]) {
+		await button(tab).click();
+		await ui.locator(".mock").getByText(sample, { exact: true }).first().click();
+		assert.equal(await button(role).getAttribute("aria-pressed"), "true", tab);
+	}
+	assert.equal(await page.evaluate(() => JSON.stringify(storage)), storedTheme);
 	await button("Done").click();
 	await page.evaluate(() => send(frames.index, { eventId: "onDeactivate", args: {} }));
 	await page.waitForFunction(() => !document.querySelector("#theme").textContent);
 	await start("?upgrade");
 	await css("--bat-page:#112233");
 	await css("--bat-accent:#ff9900");
+	assert.match(
+		await page.evaluate(() => storage["build-a-theme/upgrade"]),
+		/^BAT1\.dark\.112233.*\.Evening$/,
+	);
 	await open();
 	await field("Starting palette").selectOption("0");
 	await css("--bat-page:#ffffff");
 	await button("Done").click();
-	await page.evaluate(() => change("base", ""));
-	await page.waitForFunction(() => !storage["build-a-theme/v1"].fields.base);
-	await page.evaluate(() => change("base", "112233"));
-	await css("--bat-page:#112233");
-	await page.evaluate(() => change("base", ""));
-	await css("--bat-page:#ffffff");
+	// Changes to old settings after the upgrade must never override a saved theme.
+	await page.evaluate(() => {
+		change("base", "#123");
+		change("name", "Stale name");
+		command("reload-theme");
+	});
 	await open();
+	await button("Share / Import").click();
+	assert.equal(await field("Theme name").inputValue(), "Iris");
+	assert.match(await field("Your theme code").inputValue(), /^BAT1\.light\.ffffff/);
+	await button("Close").click();
 	await field("Starting palette").selectOption("legacy");
 	await css("--bat-page:#112233");
 	assert.deepEqual(await page.evaluate(() => errors), []);
