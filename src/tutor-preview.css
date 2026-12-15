@@ -1,0 +1,162 @@
+.bat .bat-tutor-chat {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	font-size: 11px;
+	padding: 5px 10px 9px;
+}
+.bat .bat-tutor-chat svg {
+	display: block;
+	width: 14px;
+	height: 14px;
+}
+.bat .bat-tutor-tools,
+.bat .bat-tutor-options,
+.bat .bat-tutor-credits {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.bat .bat-tutor-tools {
+	align-self: flex-end;
+	height: 21px;
+}
+.bat .bat-tutor-thread {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: min(94%, 352px);
+	padding-top: 5px;
+}
+.bat .bat-tutor-ask {
+	align-self: flex-end;
+	border-radius: 11px;
+	padding: 6px 10px;
+}
+.bat .bat-tutor-quiz {
+	display: grid;
+	grid-template-columns: max(76px, 24%) 1fr;
+	border: 1px solid var(--bat-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+.bat .bat-tutor-source {
+	position: relative;
+	isolation: isolate;
+	border-right: 1px solid var(--bat-border);
+	padding: 6px 7px;
+	font-size: 9px;
+}
+.bat .bat-tutor-source [data-role="hint"] {
+	font-weight: 700;
+	font-size: 8px;
+	letter-spacing: 0.04em;
+	margin-bottom: 3px;
+}
+.bat .bat-tutor-offer {
+	padding: 9px;
+}
+.bat .bat-tutor-offer [data-role="text"],
+.bat .bat-tutor-options button {
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	gap: 5px;
+}
+.bat .bat-tutor-start {
+	color: var(--bat-on-accent);
+	width: 100%;
+	text-align: center;
+	font-weight: 600;
+	padding: 5px;
+	margin-top: 7px;
+}
+.bat .bat-tutor-composer {
+	width: min(100%, 378px);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin-top: auto;
+	padding: 7px 10px;
+	gap: 21px;
+	border: 1px solid var(--bat-accent);
+	border-radius: 11px;
+}
+.bat .bat-tutor-options {
+	width: 100%;
+	font-size: 10px;
+}
+.bat .bat-tutor-options button:first-child {
+	margin-right: auto;
+}
+.bat .bat-tutor-credits {
+	width: min(100%, 378px);
+	justify-content: space-between;
+	font-size: 9px;
+	padding: 5px 4px 0;
+}
+
+.bat .bat-tutor-heading {
+	display: none;
+}
+@media (max-width: 680px) {
+	.bat .bat-tutor-chat {
+		container-type: inline-size;
+		padding: 0;
+		min-width: 0;
+	}
+	.bat .bat-tutor-tools {
+		width: 100%;
+		height: 40px;
+		padding: 0 6px 0 14px;
+		gap: 0;
+		border-bottom: 1px solid var(--bat-border);
+	}
+	.bat .bat-tutor-tools button,
+	.bat .bat-tutor-options button {
+		display: grid;
+		place-items: center;
+		min-width: 34px;
+		min-height: 34px;
+	}
+	.bat .bat-tutor-tools .bat-tutor-heading {
+		display: block;
+		margin-right: auto;
+		font-size: 14px;
+		font-weight: 650;
+	}
+	.bat .bat-tutor-chat :is(.bat-tutor-tools, .bat-tutor-options) svg {
+		width: 17px;
+		height: 17px;
+	}
+	.bat .bat-tutor-thread {
+		width: calc(100% - 28px);
+		font-size: clamp(12px, 4cqw, 14px);
+		padding-top: 12px;
+		gap: 12px;
+	}
+	.bat .bat-tutor-ask {
+		max-width: 80%;
+		padding: 7px 12px;
+		text-wrap: balance;
+		border-radius: 14px;
+	}
+	.bat .bat-tutor-source {
+		font-size: 10px;
+	}
+	.bat .bat-tutor-offer {
+		padding: 8px;
+	}
+	.bat .bat-tutor-composer {
+		width: calc(100% - 24px);
+		border-color: var(--bat-border);
+		font-size: 13px;
+		padding: 8px 10px 3px;
+		margin-bottom: 8px;
+		gap: 7px;
+	}
+	.bat .bat-tutor-options .bat-tutor-model,
+	.bat .bat-tutor-credits {
+		display: none;
+	}
+}

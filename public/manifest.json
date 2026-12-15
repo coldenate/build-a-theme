@@ -6,17 +6,12 @@
 	"repoUrl": "https://github.com/coldenate/build-a-theme",
 	"enableOnMobile": true,
 	"version": {
-		"major": 0,
-		"minor": 4,
-		"patch": 1
+		"major": 1,
+		"minor": 0,
+		"patch": 0
 	},
 	"theme": ["light", "dark"],
-	"description": "[PreRelease] 🏗️ Build your own theme for RemNote. No Coding Required!",
+	"description": "Design a RemNote theme by clicking colors in sample notes, flashcards and menus. Share it with a short code.",
 	"requestNative": false,
-	"requiredScopes": [
-		{
-			"type": "All",
-			"level": "Read"
-		}
-	]
+	"requiredScopes": [{ "type": "DescendantsOfName", "remName": "Build a Theme (omnitheme)", "level": "Read" }]
 }

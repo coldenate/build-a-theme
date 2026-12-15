@@ -1,0 +1,889 @@
+/* The SDK sets the widget body class. Use RemNote's base colors because
+   the edited theme can override the semantic --rn-clr-* variables. */
+.bat {
+	color-scheme: light;
+	--surface: var(--rn-colors-white, #fff);
+	--ink: var(--rn-colors-gray-100, #292936);
+	--dim: var(--rn-colors-gray-60, #63637b);
+	--line: var(--rn-colors-gray-10, #e7e7ef);
+	--hover: var(--rn-colors-gray-5, #f4f4fa);
+	--on-action: var(--rn-colors-white, #fff);
+	--inset: var(--rn-colors-gray-10, light-dark(#e7e7ef, #34343c));
+	--action: var(--rn-colors-blue-50, light-dark(#4b69ff, #5e79ff));
+	--accent: var(--rn-colors-blue-60, light-dark(#3658ff, #768dff));
+	--shadow: var(--rn-clr-background-overlay-light, hsla(240, 13%, 29%, 0.12));
+	background: var(--rn-colors-gray-5, light-dark(#f4f4fa, #2b2b33));
+	color: var(--ink);
+	font:
+		14px/1.45 Inter,
+		system-ui,
+		sans-serif;
+	text-align: left;
+	overflow: auto;
+}
+body.dark .bat {
+	color-scheme: dark;
+	--surface: var(--rn-colors-gray-0, #232329);
+	--ink: #fff;
+	--dim: var(--rn-colors-gray-80, #bebec6);
+	--line: var(--rn-colors-gray-20, #464650);
+	--hover: var(--inset);
+	--on-action: var(--surface);
+}
+.bat * {
+	box-sizing: border-box;
+}
+.bat :is(button, select, input, textarea) {
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	border: none;
+	background: transparent;
+	padding: 0;
+	margin: 0;
+}
+.bat :is(button, select) {
+	cursor: pointer;
+	font-weight: 550;
+}
+.bat button:disabled {
+	cursor: default;
+	opacity: 0.4;
+}
+.bat :focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 2px;
+}
+.bat :is(h1, h2, p) {
+	margin: 0;
+	line-height: 1.4;
+}
+.bat h1 {
+	font-size: 18px;
+	letter-spacing: -0.6px;
+}
+.bat header,
+.bat .tools,
+.bat .history,
+.bat .tabs,
+.bat .mode,
+.bat .role-heading,
+.bat .hexrow,
+.bat .contrast,
+.bat .dialog-title,
+.bat .import-preview {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.bat header {
+	background: var(--surface);
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--line);
+}
+.bat .status {
+	font-size: 12px;
+	color: var(--dim);
+	margin-right: auto;
+}
+.bat .history {
+	gap: 0;
+}
+.bat .history button {
+	display: grid;
+	place-items: center;
+}
+.bat .history button,
+.bat .dialog-title button {
+	font: 22px/1 system-ui;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+}
+.bat .history button:hover:enabled,
+.bat .dialog-title button:hover {
+	background: var(--hover);
+}
+.bat .share,
+.bat .done,
+.bat select {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 9px;
+	padding: 8px 13px;
+	font-size: 13px;
+	box-shadow: 0 1px 2px var(--shadow);
+}
+.bat .done {
+	background: var(--action);
+	border-color: var(--action);
+	color: var(--on-action);
+}
+.bat :is(.share, .done, select):enabled:hover {
+	border-color: var(--accent);
+	box-shadow: 0 1px 5px var(--shadow);
+}
+.bat .warning {
+	color: var(--ink);
+	background: color-mix(
+		in srgb,
+		var(--rn-colors-yellow-60, light-dark(#ffc002, #f0d052)) 15%,
+		var(--surface)
+	);
+	padding: 8px 24px;
+}
+.bat .tools {
+	justify-content: space-between;
+	padding: 18px 24px;
+}
+.bat .tools > select {
+	width: 112px;
+}
+.bat .mode {
+	color: var(--dim);
+	font-size: 12px;
+}
+.bat .mode select {
+	color: var(--ink);
+}
+.bat .tabs {
+	background: var(--inset);
+	border-radius: 10px;
+	padding: 4px;
+	gap: 2px;
+}
+.bat .tabs button {
+	font-size: 13px;
+	color: var(--dim);
+	padding: 6px 10px;
+	white-space: nowrap;
+	border-radius: 7px;
+}
+.bat .tabs button:hover {
+	color: var(--accent);
+}
+.bat .tabs button[aria-pressed="true"] {
+	background: var(--surface);
+	color: var(--accent);
+	box-shadow: 0 1px 4px var(--shadow);
+}
+.bat .layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 256px;
+	gap: 14px 20px;
+	padding: 0 24px 24px;
+}
+.bat .inspector,
+.bat .mock,
+.bat .palette {
+	border-radius: 14px;
+	border: 1px solid var(--line);
+	box-shadow: 0 3px 8px var(--shadow);
+	background: var(--surface);
+}
+.bat .canvas > p {
+	font-size: 12px;
+	text-align: center;
+	color: var(--dim);
+	margin-top: 11px;
+}
+.bat .mock {
+	height: 366px;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	color: var(--bat-text);
+	font-size: 13px;
+	border-color: var(--bat-border);
+}
+.bat .spot {
+	position: relative;
+	text-align: left;
+	border-radius: 4px;
+	font-weight: 450;
+	white-space: pre-wrap;
+	line-height: 1.5;
+	max-width: 100%;
+}
+.bat .spot:hover,
+.bat .spot:focus-visible {
+	outline: 2px dashed var(--bat-accent);
+	outline-offset: 2px;
+	z-index: 1;
+}
+.bat .fill {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	z-index: -1;
+}
+.bat .fill:hover,
+.bat .fill:focus-visible {
+	outline-offset: -3px;
+	z-index: -1;
+}
+.bat .bat-scene > .bat-with-sidebar {
+	height: 100%;
+	pointer-events: none;
+}
+.bat .bat-preview-sidebar,
+.bat .editor article {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	isolation: isolate;
+	pointer-events: none;
+	min-width: 0;
+}
+.bat .mock button {
+	pointer-events: auto;
+}
+.bat .headline {
+	font-size: 24px;
+	font-weight: 750;
+	letter-spacing: -0.8px;
+	line-height: 1.25;
+}
+.bat .bat-with-sidebar {
+	display: grid;
+	grid-template-columns: max(150px, 24%) minmax(0, 1fr);
+	grid-template-rows: 1fr;
+	font-size: 12px;
+}
+.bat .editor svg,
+.bat .bat-preview-sidebar svg {
+	width: 1.12em;
+	height: 1.12em;
+	flex: none;
+	display: block;
+}
+.bat .bat-preview-sidebar {
+	padding: 5px;
+	gap: 1px;
+	font-size: 10.5px;
+	border: none;
+}
+.bat .bat-preview-sidebar button.spot:not(.fill) {
+	width: 100%;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 5px;
+	height: 24px;
+	white-space: nowrap;
+}
+.bat .bat-preview-sidebar button.spot.account {
+	height: 31px;
+	font-weight: 700;
+}
+.bat .bat-preview-sidebar .avatar {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: var(--bat-pink);
+}
+.bat .bat-preview-sidebar .end {
+	margin-left: auto;
+}
+.bat .bat-preview-sidebar .count {
+	border: 1px solid var(--bat-border);
+	padding: 0 5px;
+	border-radius: 4px;
+	font-size: 9px;
+}
+.bat .bat-preview-sidebar .current {
+	background: color-mix(in srgb, var(--bat-text) 7%, transparent);
+	font-weight: 600;
+}
+.bat .bat-preview-sidebar .strong {
+	font-weight: 650;
+}
+.bat .bat-preview-sidebar .group-label {
+	font-size: 10px;
+	font-weight: 600;
+	margin-top: 4px;
+}
+.bat .bat-preview-sidebar .edge {
+	inset: 0 0 0 auto;
+	width: 1px;
+}
+.bat .bat-preview-sidebar .thumb {
+	inset: 36% 1px auto auto;
+	width: 3px;
+	height: 22%;
+	border-radius: 4px;
+	opacity: 0.55;
+}
+.bat .editor article {
+	padding: 0;
+	gap: 0;
+	width: 100%;
+}
+.bat
+	.editor
+	:where(
+		.doc-actions,
+		.doc-meta,
+		.bat-rem-tree > div,
+		.doc-actions button,
+		.doc-meta button,
+		.subdoc button
+	) {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.bat .editor .doc-actions {
+	align-self: flex-end;
+	padding: 6px 10px;
+	gap: 10px;
+	font-size: 10px;
+}
+.bat .editor .doc-actions button {
+	min-height: 18px;
+}
+.bat .editor .doc-body {
+	width: 84%;
+	max-width: 400px;
+	margin: 5px auto 0;
+}
+.bat .editor .headline {
+	font-size: 22px;
+	line-height: 1.3;
+	letter-spacing: -0.65px;
+	font-weight: 720;
+}
+.bat .editor .doc-meta {
+	font-size: 9.5px;
+	margin: 6px 0 25px;
+	gap: 6px;
+}
+.bat .editor :is(.doc-meta button, .practice-link) {
+	border: 1px solid var(--bat-border);
+	padding: 1px 5px;
+	font-weight: 550;
+}
+.bat .editor .practice-link small {
+	color: var(--bat-muted);
+	margin: 0 4px;
+}
+.bat .editor .bat-rem-tree > div {
+	min-height: 24px;
+	position: relative;
+	padding-left: 16px;
+	flex-wrap: wrap;
+	row-gap: 0;
+}
+.bat .editor .bat-rem-tree > div:not(.subdoc)::before {
+	content: "";
+	position: absolute;
+	left: 5px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--bat-text);
+}
+.bat .editor .bat-rem-tree .child {
+	border-left: 1px solid var(--bat-border);
+	margin-left: 6px;
+	padding-left: 27px;
+}
+.bat .editor .bat-rem-tree > div.child::before {
+	left: 16px;
+}
+.bat .editor .folded button:first-child {
+	position: absolute;
+	left: -10px;
+}
+.bat .editor .bat-rem-tree .subdoc {
+	padding: 0;
+}
+.bat .editor .subdoc svg {
+	color: var(--bat-hint);
+}
+.bat .editor .mark {
+	background: color-mix(in srgb, var(--bat-yellow) 48%, transparent);
+	color: var(--bat-text) !important;
+	padding: 0 2px;
+}
+@media (max-width: 850px) and (min-width: 761px), (max-width: 640px) {
+	.bat .bat-with-sidebar {
+		grid-template-columns: 142px minmax(0, 1fr);
+		font-size: 11px;
+	}
+	.bat .bat-preview-sidebar {
+		font-size: 10px;
+	}
+	.bat .editor .doc-body {
+		width: 89%;
+	}
+}
+@media (max-width: 570px) {
+	.bat .bat-with-sidebar {
+		grid-template-columns: 1fr;
+	}
+	.bat .editor .doc-meta {
+		margin-bottom: 15px;
+	}
+}
+.bat .mock.bat-queue {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 12px;
+}
+.bat .bat-queue svg {
+	width: 13px;
+	height: 13px;
+}
+.bat .bat-queue-top {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	width: 100%;
+	height: 28px;
+	padding: 0 9px;
+	font-size: 10px;
+}
+.bat .bat-queue-top button {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-weight: 600;
+	justify-self: start;
+	min-height: 20px;
+}
+.bat .bat-remaining svg {
+	color: var(--bat-accent);
+}
+.bat .bat-actions {
+	justify-self: end;
+	display: flex;
+	gap: 7px;
+}
+.bat .bat-track {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	height: 2px;
+}
+.bat .bat-track .bat-complete {
+	position: absolute;
+	inset: 0;
+	width: 42%;
+	height: 100%;
+}
+.bat .bat-track button::after,
+.bat .bat-separator::after {
+	content: "";
+	position: absolute;
+	inset: -4px 0;
+}
+.bat .bat-study {
+	pointer-events: none;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: min(60%, 390px);
+	flex: 1;
+	margin: 11px 0;
+	padding: 18px 15px 14px;
+	background: var(--bat-card);
+	border: 1px solid var(--bat-border);
+	border-radius: 11px;
+	box-shadow: 0 2px 3px #0000000a;
+}
+.bat .bat-study .fill {
+	border-radius: 10px;
+}
+.bat .bat-study .bat-question {
+	font-size: 13px;
+	font-weight: 600;
+}
+.bat .bat-separator {
+	width: 36px;
+	height: 1px;
+	margin: 7px 0;
+}
+.bat .bat-answer button {
+	font-weight: 400;
+}
+.bat .bat-grades {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 4px;
+	width: 100%;
+	margin-top: auto;
+}
+.bat .bat-grade {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 58px;
+	border: 1px solid var(--bat-border);
+	background: var(--bat-panel);
+	box-shadow: 0 1px 2px #0000000a;
+	font-size: 10px;
+}
+.bat .bat-grade:hover {
+	background: var(--bat-hover);
+}
+.bat .bat-grade svg {
+	width: 16px;
+	height: 16px;
+	margin-bottom: 4px;
+	stroke-width: 2;
+}
+.bat .bat-grade span {
+	color: var(--bat-text);
+	font-weight: 600;
+}
+.bat .bat-grade small {
+	color: var(--bat-muted);
+	font-size: 9px;
+}
+@media (max-width: 950px) {
+	.bat .bat-study {
+		width: min(90%, 390px);
+	}
+}
+@media (max-width: 420px) {
+	.bat .bat-study {
+		width: 94%;
+		padding: 15px 10px 10px;
+	}
+	.bat .bat-actions {
+		gap: 4px;
+	}
+}
+.bat .palette {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 15px 18px;
+	gap: 15px;
+	flex-wrap: wrap;
+}
+.bat .palette h2 {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--dim);
+	margin-bottom: 10px;
+}
+.bat .palette section > div {
+	display: flex;
+	gap: 5px;
+}
+.bat .palette button,
+.bat .chip,
+.bat .import-preview i {
+	width: clamp(18px, 2.35vw, 24px);
+	height: clamp(18px, 2.35vw, 24px);
+	border-radius: 7px;
+	box-shadow: inset 0 0 0 1px var(--line);
+}
+.bat .palette button:hover {
+	transform: translateY(-2px);
+}
+.bat .palette button[aria-pressed="true"] {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.bat .inspector {
+	grid-row: 1/3;
+	grid-column: 2;
+	padding: 19px;
+}
+.bat .role-heading {
+	font-size: 17px;
+	letter-spacing: -0.4px;
+}
+.bat .inspector p {
+	font-size: 12px;
+	color: var(--dim);
+	margin: 7px 0 14px;
+	min-height: 34px;
+}
+.bat .square {
+	height: 188px;
+	touch-action: none;
+	cursor: crosshair;
+	border-radius: 9px;
+	background-image:
+		linear-gradient(transparent, black), linear-gradient(90deg, white, transparent);
+	position: relative;
+	box-shadow: inset 0 0 0 1px var(--line);
+}
+.bat .square i,
+.bat .hue::-webkit-slider-thumb {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	border: 2px solid white;
+	box-shadow: 0 0 2px 1px #0005;
+	appearance: none;
+}
+.bat .square i {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+.bat .hue {
+	display: block;
+	appearance: none;
+	width: 100%;
+	height: 12px;
+	margin: 20px 0;
+	border-radius: 10px;
+	cursor: pointer;
+	background: linear-gradient(90deg, red, #ff0, #0f0, #0ff, #00f, #f0f, red);
+}
+.bat .hue::-webkit-slider-thumb {
+	background: transparent;
+	box-sizing: border-box;
+}
+.bat .hexrow label,
+.bat dialog input,
+.bat textarea {
+	display: flex;
+	gap: 9px;
+	padding: 10px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	color: var(--dim);
+	font-size: 13px;
+	width: 100%;
+}
+.bat .hexrow input[type="text"],
+.bat .hexrow input:not([type]) {
+	min-width: 0;
+	width: 100%;
+	color: var(--ink);
+	font: 600 14px monospace;
+	text-transform: uppercase;
+}
+.bat input[type="color"] {
+	width: 44px;
+	height: 40px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+.bat input::-webkit-color-swatch {
+	border-radius: 6px;
+	border: none;
+}
+.bat .contrast {
+	border-top: 1px solid var(--line);
+	padding-top: 18px;
+	margin-top: 20px;
+	font-size: 12px;
+	color: var(--dim);
+}
+.bat .contrast b {
+	color: var(--ink);
+}
+.bat .contrast span {
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	padding: 7px;
+	font-size: 19px;
+	font-weight: 650;
+}
+.bat dialog {
+	background: var(--surface);
+	width: min(420px, 95vw);
+	border: 0;
+	border-radius: 16px;
+	padding: 24px;
+	color: var(--ink);
+	box-shadow: 0 15px 55px var(--shadow);
+}
+.bat dialog::backdrop {
+	background: var(--rn-clr-background-overlay-dark, hsla(240, 13%, 29%, 0.3));
+}
+.bat .dialog-title {
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+.bat dialog h2 {
+	font-size: 18px;
+}
+.bat dialog input {
+	color: var(--ink);
+	margin-top: 5px;
+}
+.bat textarea {
+	margin: 12px 0;
+	height: 76px;
+	font: 12px/1.4 monospace;
+	resize: vertical;
+}
+.bat dialog hr {
+	border: none;
+	border-bottom: 1px solid var(--line);
+	margin: 20px 0;
+}
+.bat dialog p {
+	margin: 10px 0;
+	overflow-wrap: anywhere;
+}
+.bat .import-preview {
+	flex-wrap: wrap;
+	gap: 5px;
+}
+.bat [role="alert"],
+.bat .status button {
+	color: var(--rn-colors-sunset-60, light-dark(#db3615, #ef8771));
+}
+@media (max-width: 930px) {
+	.bat .tools {
+		flex-wrap: wrap;
+		padding: 10px 15px;
+		gap: 8px;
+	}
+	.bat .tabs {
+		order: 3;
+		width: 100%;
+		flex-wrap: wrap;
+	}
+	.bat .tabs button {
+		flex: 1 0 auto;
+		padding: 6px 8px;
+	}
+}
+@media (max-width: 610px) {
+	.bat .tabs button {
+		flex-basis: 22%;
+		font-size: 12px;
+		padding: 6px 4px;
+	}
+}
+@media (max-width: 400px) {
+	.bat .tabs button {
+		font-size: 11px;
+		padding: 6px 2px;
+	}
+}
+@media (max-width: 910px) {
+	.bat .layout {
+		grid-template-columns: minmax(0, 1fr) 223px;
+		gap: 12px;
+		padding: 0 15px 15px;
+	}
+	.bat .palette {
+		padding: 13px;
+		gap: 10px;
+	}
+	.bat .palette section > div {
+		gap: 4px;
+	}
+	.bat .inspector {
+		padding: 15px;
+	}
+}
+@media (max-width: 760px) {
+	.bat .layout {
+		grid-template-columns: 1fr;
+	}
+	.bat .inspector {
+		grid-row: 2;
+		grid-column: 1;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px 18px;
+		align-items: center;
+	}
+	.bat .square {
+		grid-column: 1;
+		grid-row: 1/5;
+		height: 150px;
+	}
+	.bat .hue {
+		grid-column: 1;
+		grid-row: 5;
+		margin: 6px 0;
+	}
+	.bat .contrast,
+	.bat .inspector p {
+		margin: 0;
+		padding: 0;
+		min-height: 0;
+		border: none;
+	}
+	.bat .palette {
+		justify-content: space-around;
+	}
+	.bat header,
+	.bat .tools {
+		padding: 10px 14px;
+		gap: 6px;
+		flex-wrap: wrap;
+	}
+}
+@media (max-width: 570px) {
+	.bat h1 {
+		font-size: 16px;
+	}
+	.bat header > svg {
+		width: 24px;
+	}
+	.bat .history {
+		margin-left: auto;
+	}
+	.bat .status {
+		font-size: 11px;
+	}
+
+	.bat .mock {
+		height: 321px;
+		font-size: 12px;
+	}
+	.bat .bat-preview-sidebar {
+		display: none;
+	}
+	.bat .headline {
+		font-size: 20px;
+	}
+	.bat .layout {
+		padding: 0 9px 9px;
+		gap: 8px;
+	}
+	.bat .canvas > p {
+		margin: 6px 0;
+	}
+	.bat .inspector {
+		padding: 12px;
+		gap: 6px 12px;
+		grid-template-columns: 40% minmax(0, 1fr);
+	}
+	.bat .inspector p {
+		display: none;
+	}
+	.bat .square {
+		height: 114px;
+	}
+	.bat .contrast {
+		font-size: 11px;
+	}
+	.bat .hexrow {
+		gap: 2px;
+	}
+	.bat .hexrow label {
+		padding: 6px;
+		min-width: 0;
+	}
+	.bat input[type="color"] {
+		width: 30px;
+	}
+	.bat .palette button {
+		height: 25px;
+		width: 25px;
+	}
+}

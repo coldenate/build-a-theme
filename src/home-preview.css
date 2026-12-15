@@ -1,0 +1,330 @@
+.bat .bat-home-content {
+	container-type: inline-size;
+	font-size: 10px;
+}
+.bat .bat-home-content svg:not(.bat-home-chart) {
+	display: block;
+	width: 1.2em;
+	height: 1.2em;
+}
+.bat .bat-home-banner {
+	padding: 12px 0;
+	margin-bottom: 14px;
+	background: linear-gradient(225deg, #ffc8c827, transparent 45%, #7cbfff22);
+}
+.bat .bat-home-column {
+	width: min(86%, 425px);
+	margin: auto;
+}
+.bat .bat-home-title {
+	font-size: 19px;
+	font-weight: 770;
+	letter-spacing: -0.5px;
+}
+.bat .bat-home-tabs {
+	display: flex;
+	gap: 13px;
+	font-size: 11px;
+	margin: 2px 0 10px;
+}
+.bat .bat-home-tabs > button:first-child {
+	border-bottom: 1.5px solid;
+	border-radius: 0;
+	font-weight: 600;
+}
+.bat .bat-home-heading,
+.bat .bat-home-deck {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-bottom: 6px;
+}
+.bat .bat-home-heading button {
+	font-size: 12px;
+	font-weight: 650;
+}
+.bat .bat-home-summary {
+	display: grid;
+	grid-template-columns: 43fr 54fr;
+	gap: 10px;
+}
+.bat .bat-home-summary > div,
+.bat .bat-home-deck {
+	border: 1px solid var(--bat-border);
+	border-radius: 7px;
+	background: var(--bat-page);
+	box-shadow: 0 1px 2px #00000009;
+}
+.bat .bat-home-summary > div {
+	display: flex;
+	height: 130px;
+	min-width: 0;
+	padding: 9px;
+	border-top: 2px solid #506cf7;
+}
+.bat .bat-home-daily {
+	flex-direction: column;
+}
+.bat .bat-home-number,
+.bat .bat-home-week b {
+	font-size: 19px;
+	line-height: 1.35;
+	font-weight: 720;
+}
+.bat .bat-home-track {
+	height: 5px;
+	margin: 9px 0;
+}
+.bat .bat-home-track::before {
+	content: "";
+	display: block;
+	height: 100%;
+	width: 20%;
+	background: linear-gradient(90deg, #1087ff, #00aaff);
+	border-radius: inherit;
+}
+.bat .bat-home-track::after {
+	content: "";
+	position: absolute;
+	inset: -5px 0;
+}
+.bat .bat-home-practice,
+.bat .bat-home-chart,
+.bat .bat-home-reminder {
+	pointer-events: auto;
+	user-select: none;
+}
+.bat .bat-home-practice {
+	display: grid;
+	place-items: center;
+	margin-top: auto;
+	padding: 0 2px;
+	min-height: 28px;
+	background: #506cf7;
+	color: white;
+	border-radius: 4px;
+	text-align: center;
+	font-weight: 600;
+}
+.bat .bat-home-summary .bat-home-week {
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 6px;
+	border-top-color: #ea9100;
+}
+.bat .bat-home-reminder {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	width: max-content;
+	padding: 3px 5px;
+	margin-top: 5px;
+	font-size: 8px;
+	font-weight: 600;
+	color: #bb4100;
+	background: #fff8d9;
+	border-radius: 12px;
+}
+.bat .bat-home-chart {
+	width: 62%;
+	min-width: 0;
+	align-self: center;
+	color: var(--bat-hint);
+	fill: currentColor;
+	font-size: 8px;
+	font-weight: 550;
+}
+.bat .bat-home-deck {
+	height: 32px;
+	padding: 0 10px;
+}
+.bat .bat-home-priority {
+	border: 5px solid transparent;
+	border-top: 0;
+	border-bottom: 8px solid var(--bat-green);
+}
+.bat .bat-home-deck .bat-home-due {
+	margin-left: auto;
+	padding: 2px 6px;
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	border: 1px solid var(--bat-border);
+	font-size: 9px;
+}
+.bat .bat-home-due svg {
+	color: #fc4984;
+}
+.bat .bat-home-menu,
+.bat .bat-home-progress-label {
+	display: none;
+}
+.bat .bat-home-progress {
+	display: contents;
+}
+@container (max-width: 445px) {
+	.bat .bat-home-column {
+		width: 92%;
+	}
+	.bat .bat-home-summary {
+		gap: 6px;
+	}
+	.bat .bat-home-summary > div {
+		padding: 7px;
+		font-size: 9.5px;
+	}
+	.bat .bat-home-week {
+		flex-direction: column;
+	}
+	.bat .bat-home-week > div {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+	.bat .bat-home-reminder {
+		margin: 0;
+		font-size: 7px;
+	}
+	.bat .bat-home-chart {
+		height: 82px;
+		width: auto;
+	}
+}
+@container (max-width:350px) {
+	.bat .bat-home-reminder {
+		display: none;
+	}
+	.bat .bat-home-daily > div:first-child {
+		display: grid;
+		justify-items: start;
+	}
+	.bat .bat-home-practice {
+		min-height: 32px;
+	}
+}
+
+@media (max-width: 680px) {
+	.bat .bat-home.bat-with-sidebar {
+		grid-template-rows: minmax(0, 1fr) auto;
+	}
+
+	.bat .bat-home-content {
+		font-size: 12px;
+	}
+	.bat .bat-home-banner {
+		padding: 7px 0;
+		margin: 0;
+	}
+	.bat .bat-home-column {
+		width: 92%;
+	}
+	.bat .bat-home-heading-row {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+	}
+	.bat .bat-home-menu {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border: 1px solid var(--bat-border);
+		border-radius: 50%;
+		background: var(--bat-page);
+	}
+	.bat .bat-home-title {
+		font-size: 21px;
+	}
+	.bat .bat-home-tabs {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		margin: 9px 0 7px;
+		padding: 2px;
+		gap: 0;
+		background: var(--bat-sidebar);
+		border: 1px solid var(--bat-border);
+		border-radius: 8px;
+		font-size: 12px;
+	}
+	.bat .bat-home-tabs > button {
+		height: 28px;
+		text-align: center;
+	}
+	.bat .bat-home-tabs > button:first-child {
+		border: 0;
+		border-radius: 6px;
+		background: var(--bat-page);
+	}
+	.bat .bat-home-heading button {
+		font-size: 15px;
+		min-height: 26px;
+	}
+	.bat .bat-home-heading button:first-child {
+		width: 24px;
+		display: grid;
+		place-items: center;
+	}
+	.bat .bat-home-summary {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+	.bat .bat-home-summary > div {
+		height: 120px;
+		padding: 10px 12px;
+		font-size: 12px;
+		border-top-width: 3px;
+	}
+	.bat .bat-home-daily > div:first-child {
+		display: block;
+	}
+	.bat .bat-home-number,
+	.bat .bat-home-week b {
+		font-size: 23px;
+	}
+	.bat .bat-home-practice {
+		min-height: 34px;
+		font-size: 12px;
+	}
+	.bat .bat-home-progress {
+		order: 1;
+		display: flex;
+		gap: 6px;
+		align-items: center;
+		margin-top: auto;
+	}
+	.bat .bat-home-progress-label {
+		display: flex;
+		gap: 5px;
+		align-items: center;
+		font-size: 11px;
+		height: 24px;
+		white-space: nowrap;
+	}
+	.bat .bat-home-track {
+		flex: 1;
+		min-width: 26px;
+		max-width: 52px;
+		margin-left: auto;
+	}
+	.bat .bat-home-summary .bat-home-week {
+		flex-direction: row;
+		height: 108px;
+	}
+	.bat .bat-home-week > div {
+		display: block;
+	}
+	.bat .bat-home-reminder {
+		display: flex;
+		margin-top: 5px;
+		font-size: 9px;
+	}
+	.bat .bat-home-chart {
+		height: 100%;
+		width: auto;
+		min-width: 0;
+		max-width: 55%;
+	}
+	.bat .bat-home-content > .bat-home-column {
+		display: none;
+	}
+}
